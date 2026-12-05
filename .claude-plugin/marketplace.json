@@ -9,8 +9,8 @@
     {
       "name": "academic-translation",
       "source": "./",
-      "description": "1 skill penerjemahan Arab–Indonesia: validasi, terjemahan literal-kontekstual, penjelasan, dan perbandingan.",
-      "version": "1.0.0",
+      "description": "skill penerjemahan Arab–Indonesia: validasi, terjemahan literal-kontekstual, penjelasan, dan perbandingan.",
+      "version": "2.1.0",
       "license": "Academic Use License (AUL)",
       "homepage": "https://github.com/Student-060195229/Academic-Translation",
       "repository": "https://github.com/Student-060195229/Academic-Translation",
