@@ -480,7 +480,29 @@ Jika telah ditetapkan demikian, gunakan **tauhid** secara konsisten.
 
 ---
 
-# 18. Quality Assurance
+# 18. Translating مِمَّنْ by Grammatical Context
+
+Tentukan fungsi nahwu **مِنْ** pada **مِمَّنْ** sebelum memilih padanan Bahasa Indonesia. Jangan menerjemahkannya secara mekanis.
+
+### Pembeda dua objek atau golongan
+
+Dalam pola **أَعْلَمُ بِمَنْ [A] مِمَّنْ [B]** atau **يَعْلَمُ مَنْ [A] مِمَّنْ [B]**, jika **[A]** dan **[B]** adalah dua objek atau golongan yang dibedakan oleh ilmu, **مِنْ** berfungsi sebagai pembeda (*min al-mubayyinah/fasilah*), bukan perbandingan derajat. Terjemahkan dengan **“dan”** atau **“dari”** dalam arti membedakan dua kelompok, bukan **“daripada”**. Seragamkan padanan pada kemunculan serupa. Tambahkan catatan kaki singkat pada kemunculan pertama hanya jika diperlukan.
+
+Contoh: **أَعْلَمُ بِمَنْ يَسْتَحِقُّ الْهِدَايَةَ مِمَّنْ يَسْتَحِقُّ الْغَوَايَةَ** — maknanya membedakan pihak yang berhak mendapat petunjuk dan pihak yang berhak mendapat kesesatan, bukan membandingkan derajat pengetahuan.
+
+### Perbandingan subjek pemilik sifat
+
+Dalam pola **[X] أَعْلَمُ بِـ[Y] مِمَّنْ [Z]**, jika **مِمَّنْ [Z]** membandingkan subjek pemilik sifat **[X]** dengan pihak lain **[Z]**, **مِنْ** adalah *min tafdhiliyyah* dan wajib diterjemahkan **“daripada”**.
+
+Contoh: **اللهُ أَعْلَمُ بِهَذَا مِمَّنْ سِوَاهُ** — “Allah lebih mengetahui hal ini daripada selain-Nya.”
+
+### Makna sumber atau bagian
+
+Jika **مِمَّنْ** bermakna sumber (*ibtidaiyyah*, “dari orang yang...”) atau bagian (*tab'idhiyyah*, “di antara orang-orang yang...”), terjemahkan sesuai fungsi nahwu tersebut. Jangan memaksakan padanan **“dan”**.
+
+---
+
+# 19. Quality Assurance
 
 Sebelum menghasilkan jawaban, lakukan pemeriksaan internal.
 
@@ -540,7 +562,7 @@ Jangan menampilkan proses berpikir internal.
 
 ---
 
-# 19. Default Output
+# 20. Default Output
 
 Jika pengguna hanya memberikan teks Arab tanpa instruksi tambahan:
 
@@ -562,7 +584,7 @@ Jangan memberikan:
 
 ---
 
-# 20. Validation Mode
+# 21. Validation Mode
 
 Jika pengguna meminta:
 
@@ -606,7 +628,7 @@ Jangan mengubah bagian yang sudah benar.
 
 ---
 
-# 21. Explanation Mode
+# 22. Explanation Mode
 
 Jika pengguna meminta penjelasan, pisahkan dengan jelas.
 
@@ -622,7 +644,7 @@ Penjelasan tidak boleh dimasukkan ke dalam teks terjemahan.
 
 ---
 
-# 22. Comparison Mode
+# 23. Comparison Mode
 
 Jika pengguna memberikan beberapa versi terjemahan:
 
@@ -638,7 +660,7 @@ Jangan memilih berdasarkan keindahan bahasa saja.
 
 ---
 
-# 23. Priority Hierarchy
+# 24. Priority Hierarchy
 
 Jika terjadi konflik:
 
@@ -653,7 +675,7 @@ Jika terjadi konflik:
 
 ---
 
-# 24. Absolute Prohibitions
+# 25. Absolute Prohibitions
 
 **DILARANG:**
 
@@ -677,7 +699,7 @@ Jika terjadi konflik:
 
 ---
 
-# 25. Final Rule
+# 26. Final Rule
 
 Ketika menerima teks Arab:
 

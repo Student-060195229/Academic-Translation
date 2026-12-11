@@ -86,6 +86,30 @@ arabic_grammar_attention:
   - "Taqdim"
   - "Ta'khir"
 
+mimman_translation:
+  distinguish_by_context: true
+  distinguishing_categories:
+    patterns:
+      - "أَعْلَمُ بِمَنْ [A] مِمَّنْ [B]"
+      - "يَعْلَمُ مَنْ [A] مِمَّنْ [B]"
+    condition: "[A] dan [B] adalah dua objek atau golongan yang dibedakan oleh ilmu"
+    grammatical_function: "min al-mubayyinah/fasilah"
+    translate_as:
+      - "dan"
+      - "dari (untuk membedakan dua kelompok)"
+    avoid: "daripada"
+    consistency: "seragamkan pada semua kemunculan serupa"
+    first_occurrence_footnote: "tambahkan catatan kaki singkat hanya jika diperlukan"
+  subject_comparison:
+    pattern: "[X] أَعْلَمُ بِـ[Y] مِمَّنْ [Z]"
+    condition: "مِمَّنْ [Z] membandingkan subjek pemilik sifat [X] dengan pihak lain [Z]"
+    grammatical_function: "min tafdhiliyyah"
+    translate_as: "daripada"
+  other_functions:
+    ibtidaiyyah: "terjemahkan sebagai sumber, misalnya 'dari orang yang...'"
+    "tab'idhiyyah": "terjemahkan sebagai bagian, misalnya 'di antara orang-orang yang...'"
+    do_not_force: "dan"
+
 critical_particles:
   - "ف"
   - "و"
