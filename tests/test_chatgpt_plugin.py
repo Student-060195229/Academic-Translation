@@ -1,0 +1,65 @@
+import json
+import os
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "chatgpt-plugin" / "app"))
+
+from main import app
+
+
+class ChatGPTPluginTests(unittest.TestCase):
+    def setUp(self):
+        self.client = TestClient(app)
+
+    def test_skill_endpoint_returns_original_skill(self):
+        response = self.client.get("/skill")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["content"],
+            (ROOT / "SKILL.md").read_text(encoding="utf-8"),
+        )
+
+    def test_rules_endpoint_returns_original_rules(self):
+        response = self.client.get("/rules")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["content"],
+            (ROOT / "Rules.yaml").read_text(encoding="utf-8"),
+        )
+
+    def test_plugin_metadata_requires_public_deployment_configuration(self):
+        with patch.dict(os.environ, {}, clear=True):
+            response = self.client.get("/.well-known/ai-plugin.json")
+
+        self.assertEqual(response.status_code, 503)
+
+    def test_plugin_manifest_and_openapi_use_configured_public_origin(self):
+        environment = {
+            "PLUGIN_BASE_URL": "https://translation.example.org",
+            "PLUGIN_CONTACT_EMAIL": "maintainer@example.org",
+        }
+        with patch.dict(os.environ, environment, clear=True):
+            manifest_response = self.client.get("/.well-known/ai-plugin.json")
+            openapi_response = self.client.get("/openapi.yaml")
+
+        self.assertEqual(manifest_response.status_code, 200)
+        manifest = json.loads(manifest_response.content)
+        self.assertEqual(
+            manifest["api"]["url"],
+            "https://translation.example.org/openapi.yaml",
+        )
+        self.assertEqual(openapi_response.status_code, 200)
+        self.assertIn("url: https://translation.example.org", openapi_response.text)
+        self.assertNotIn("YOUR_PUBLIC_DOMAIN", openapi_response.text)
+
+
+if __name__ == "__main__":
+    unittest.main()

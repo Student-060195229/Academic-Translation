@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_model": "academic_translation",
+  "name_for_human": "Academic Translation",
+  "description_for_model": "Retrieve the original Arabic-to-Indonesian translation skill and its structured rules. Apply those instructions to the user's provided text; this API only returns source material and does not perform translations.",
+  "description_for_human": "Menyediakan instruksi dan aturan asli skill penerjemahan Arab–Indonesia Academic Translation.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "__PLUGIN_BASE_URL__/openapi.yaml",
+    "is_user_authenticated": false
+  },
+  "contact_email": "__PLUGIN_CONTACT_EMAIL__",
+  "legal_info_url": "https://github.com/Student-060195229/Academic-Translation/blob/main/LICENSE"
+}
