@@ -5,14 +5,23 @@ Translation ke GPT Actions dan format plugin ChatGPT lama. API menyajikan
 `SKILL.md` dan `Rules.yaml` langsung dari repository; berkas sumber tersebut
 tidak disalin, ditulis ulang, atau diubah.
 
-## Batasan format
+## Format arsip
 
-ChatGPT tidak menyediakan alur resmi untuk mengunggah ZIP sebagai plugin.
-Format plugin lama membutuhkan API yang di-host pada URL HTTPS publik, dengan
-manifest di `/.well-known/ai-plugin.json`. GPT Actions saat ini menerima
-spesifikasi OpenAPI melalui konfigurasi Actions, bukan melalui ZIP. Paket ZIP
-repository ini karenanya perlu di-deploy terlebih dahulu; ZIP bukan berkas
-impor ChatGPT.
+Paket Academic Translation yang sama dapat dikemas untuk alur Upload Plugin
+Archive ChatGPT. Dari root repository, jalankan:
+
+```bash
+python scripts/package_chatgpt_plugin.py
+```
+
+Arsip dibuat di `dist/Academic-Translation-ChatGPT-Plugin.zip`. Isi proyek
+diletakkan langsung di akar ZIP; direktori `.git`, cache, dan arsip hasil
+sebelumnya tidak disertakan. Gunakan berkas ZIP tersebut pada alur unggah
+Plugin Archive di ChatGPT.
+
+Arsip menyertakan OpenAPI untuk GPT Actions serta komponen plugin lama. Jika
+deploy target meminta endpoint API eksternal, konfigurasi `PLUGIN_BASE_URL`
+dan `PLUGIN_CONTACT_EMAIL` tetap harus diisi sesuai domain deployment.
 
 API ini hanya menyajikan materi skill. API tidak menerjemahkan teks sendiri.
 Untuk mempertahankan perilaku skill secara konsisten, masukkan isi `SKILL.md`
@@ -66,14 +75,13 @@ dapat mengakses `/openapi.yaml`, `/.well-known/ai-plugin.json`, `/skill`,
    pengganti instruksi GPT: pemanggilan Action hanya mengembalikan konten.
 4. Uji operasi `getTranslationSkill` dan `getTranslationRules`.
 
-## Plugin ChatGPT lama
+## Plugin ChatGPT dengan manifest legacy
 
 Manifest template kompatibel format plugin lama tersedia pada
 `ai-plugin.json.template` dan disajikan dengan nilai deployment di
 `https://<host-deployment>/.well-known/ai-plugin.json`. URL schema di manifest
-menggunakan host yang sama. Daftarkan URL manifest tersebut hanya pada
-lingkungan/plugin legacy yang masih menerima plugin; format ini tidak dapat
-diimpor sebagai ZIP ke ChatGPT.
+menggunakan host yang sama. Gunakan konfigurasi ini jika alur unggah atau
+deployment plugin meminta manifest dan API HTTPS.
 
 ## Konfigurasi
 

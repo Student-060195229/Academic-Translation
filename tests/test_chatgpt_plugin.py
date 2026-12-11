@@ -1,16 +1,20 @@
 import json
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from zipfile import ZipFile
 
 from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "chatgpt-plugin" / "app"))
 
 from main import app
+from package_chatgpt_plugin import create_archive
 
 
 class ChatGPTPluginTests(unittest.TestCase):
@@ -59,6 +63,24 @@ class ChatGPTPluginTests(unittest.TestCase):
         self.assertEqual(openapi_response.status_code, 200)
         self.assertIn("url: https://translation.example.org", openapi_response.text)
         self.assertNotIn("YOUR_PUBLIC_DOMAIN", openapi_response.text)
+
+    def test_archive_contains_original_skill_and_plugin_integration(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            archive_path = create_archive(
+                ROOT, Path(temporary_directory) / "academic-translation.zip"
+            )
+            with ZipFile(archive_path) as archive:
+                names = set(archive.namelist())
+                self.assertIn("SKILL.md", names)
+                self.assertIn("Rules.yaml", names)
+                self.assertIn("chatgpt-plugin/ai-plugin.json.template", names)
+                self.assertIn("chatgpt-plugin/openapi.yaml", names)
+                self.assertIn("chatgpt-plugin/app/main.py", names)
+                self.assertFalse(any(name.startswith(".git/") for name in names))
+                self.assertEqual(
+                    archive.read("SKILL.md"),
+                    (ROOT / "SKILL.md").read_bytes(),
+                )
 
 
 if __name__ == "__main__":
