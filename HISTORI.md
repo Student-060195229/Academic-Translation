@@ -3,7 +3,7 @@
 ## Latar Belakang
 
 Academic Translation bermula dari permintaan Pondok Pesantren Darul
-Ihsan untuk menerjemahkan modul kurikulum berbahasa Arab yang akan
+Ihsan Madiun untuk menerjemahkan modul kurikulum berbahasa Arab yang akan
 diterapkan di lingkungan pesantren dalam rangka memenuhi kebutuhan
 program Muadalah.
 
