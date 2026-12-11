@@ -33,6 +33,7 @@ Repository ini menyediakan spesifikasi umum sekaligus paket siap digunakan untuk
 - `SKILL.md` adalah sumber utama instruksi untuk integrasi umum;
 - `claude-skill/` adalah paket skill yang dapat diunggah ke Claude atau dipasang di Claude Code;
 - `.claude-plugin/` memuat manifest plugin dan marketplace untuk integrasi Claude;
+- `chatgpt-plugin/` menyediakan API FastAPI, OpenAPI/GPT Actions, dan manifest plugin ChatGPT;
 - `Program.py` menyediakan akses spesifikasi melalui Python;
 - `Rules.yaml` memuat metadata dan aturan terstruktur.
 
@@ -49,6 +50,14 @@ Academic-Translation/
 ├── claude-skill/
 │   ├── README.md             # Petunjuk instalasi paket Claude
 │   └── SKILL.md              # Instruksi skill khusus Claude
+├── chatgpt-plugin/
+│   ├── app/main.py           # API FastAPI baca-saja
+│   ├── openapi.yaml          # Spesifikasi untuk GPT Actions
+│   ├── ai-plugin.json.template
+│   ├── Dockerfile
+│   └── README.md             # Petunjuk integrasi ChatGPT
+├── dist/
+│   └── Academic-Translation-ChatGPT-Plugin.zip
 ├── scripts/
 │   ├── sync_skill.py         # Sinkronisasi pemeriksaan Program.py
 │   └── README.md
@@ -82,6 +91,18 @@ Berisi manifest integrasi Claude:
 
 - `plugin.json` mendeskripsikan nama, versi, pemilik, lisensi, dan lokasi skill plugin;
 - `marketplace.json` mendaftarkan plugin dengan nama `academic-translation` sebagai satu skill yang menyediakan terjemahan, validasi, penjelasan, dan perbandingan.
+
+### `chatgpt-plugin/`
+
+Menyediakan integrasi ChatGPT melalui API baca-saja:
+
+- endpoint `/skill` dan `/rules` mengembalikan isi `SKILL.md` dan `Rules.yaml` secara utuh;
+- `/openapi.yaml` digunakan sebagai spesifikasi GPT Actions;
+- `/.well-known/ai-plugin.json` menyediakan manifest plugin ChatGPT lama;
+- `Dockerfile` dan dokumentasi menyediakan alur menjalankan serta deploy API;
+- arsip `dist/Academic-Translation-ChatGPT-Plugin.zip` dapat digunakan pada alur Plugin Archive.
+
+API ini hanya menyajikan materi sumber dan tidak melakukan penerjemahan. Instruksi `SKILL.md` tetap harus dimasukkan ke GPT untuk mempertahankan perilaku skill.
 
 ### `Program.py`
 
@@ -183,6 +204,38 @@ Salin folder `claude-skill` ke salah satu lokasi berikut:
 
 Pastikan `SKILL.md` berada di dalam folder `academic-translation`.
 
+## Integrasi ChatGPT
+
+### GPT Actions
+
+Pasang dependensi dan jalankan API secara lokal:
+
+```bash
+python -m pip install -r chatgpt-plugin/requirements.txt
+uvicorn main:app --app-dir chatgpt-plugin/app --host 127.0.0.1 --port 8000
+```
+
+Untuk manifest dan OpenAPI, setel URL HTTPS publik serta email kontak:
+
+```bash
+export PLUGIN_BASE_URL="https://translation.example.org"
+export PLUGIN_CONTACT_EMAIL="maintainer@example.org"
+```
+
+Kemudian impor `https://<host-deployment>/openapi.yaml` sebagai Action pada konfigurasi GPT, dan tempelkan isi `SKILL.md` asli ke instruksi GPT.
+
+Untuk deploy dengan Docker:
+
+```bash
+docker build -f chatgpt-plugin/Dockerfile -t academic-translation-chatgpt .
+docker run --rm -p 8000:8000 \
+  -e PLUGIN_BASE_URL="https://translation.example.org" \
+  -e PLUGIN_CONTACT_EMAIL="maintainer@example.org" \
+  academic-translation-chatgpt
+```
+
+Detail lengkap tersedia pada [`chatgpt-plugin/README.md`](chatgpt-plugin/README.md).
+
 ## Menjalankan di Lokal
 
 Pastikan Python 3.11 atau versi Python 3 yang kompatibel sudah terpasang.
@@ -275,7 +328,8 @@ Repository ini dapat digunakan untuk:
 - validasi terjemahan akademik;
 - dukungan pengajaran dan kurikulum pesantren;
 - pengembangan integrasi Python atau sistem AI custom instruction;
-- pemasangan sebagai skill atau plugin Claude.
+- pemasangan sebagai skill atau plugin Claude;
+- integrasi melalui GPT Actions atau plugin ChatGPT.
 
 ## Lisensi
 
