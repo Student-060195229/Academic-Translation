@@ -300,6 +300,21 @@ GitHub Actions pada `.github/workflows/quality.yml` menjalankan pemeriksaan sink
 
 ### Ringkas untuk Gemini
 
+#### Unggah sebagai Gemini Skill
+
+1. Di GitHub, pilih **Code > Download ZIP**, lalu ekstrak.
+2. Siapkan folder skill dengan `SKILL.md` langsung di dalamnya dan hanya file referensi yang diperlukan. Jangan sertakan cache, arsip ZIP bersarang, atau kode yang tidak didukung; batasnya 100 file dan 100 MB.
+3. Pastikan `SKILL.md` diawali metadata berikut (`name` huruf kecil dan tanda hubung):
+
+   ```yaml
+   ---
+   name: academic-translation
+   description: Menerjemahkan teks Arab klasik ke Bahasa Indonesia secara setia.
+   ---
+   ```
+
+4. Di Gemini, buka **Skills > Create > Upload**, pilih folder atau ZIP skill, tinjau isinya, lalu klik **Create**.
+
 ```text
 Buat skill bernama Academic Translation untuk menerjemahkan teks Arab,
 terutama kitab kuning dan literatur Islam klasik, ke Bahasa Indonesia akademis.
