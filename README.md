@@ -206,6 +206,17 @@ Pastikan `SKILL.md` berada di dalam folder `academic-translation`.
 
 ## Integrasi ChatGPT
 
+### Instalasi Plugin Archive (Ringkas)
+
+Untuk alur Plugin Archive yang tersedia pada akun ChatGPT:
+
+1. Buka ChatGPT melalui browser.
+2. Masuk ke **Settings → Apps / Plugins**.
+3. Pilih **Upload Plugin Archive**.
+4. Unggah `dist/Academic-Translation-ChatGPT-Plugin.zip`.
+5. Tunggu proses validasi.
+6. Jika berhasil, aktifkan plugin dan uji kemampuannya dalam percakapan.
+
 ### GPT Actions
 
 Pasang dependensi dan jalankan API secara lokal:
