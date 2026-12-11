@@ -1,0 +1,71 @@
+openapi: 3.0.1
+info:
+  title: Academic Translation Skill API
+  version: 1.0.0
+  description: >-
+    Read-only endpoints that return the original Academic Translation skill
+    and its structured rules. The API does not perform translations.
+servers:
+  - url: https://YOUR_PUBLIC_DOMAIN
+paths:
+  /skill:
+    get:
+      operationId: getTranslationSkill
+      summary: Get the original translation skill
+      description: >-
+        Returns the exact contents of the repository's SKILL.md. Use these
+        instructions to guide Arabic-to-Indonesian translation. The GPT should
+        also include SKILL.md in its own instructions for consistent behavior.
+      responses:
+        "200":
+          description: Original skill content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SkillDocument"
+        "500":
+          description: The skill source file could not be read
+  /rules:
+    get:
+      operationId: getTranslationRules
+      summary: Get the structured translation rules
+      description: Returns the exact YAML contents of the repository's Rules.yaml.
+      responses:
+        "200":
+          description: Structured rules
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RulesDocument"
+        "500":
+          description: The rules source file could not be read
+components:
+  schemas:
+    SkillDocument:
+      type: object
+      required:
+        - name
+        - language
+        - content
+      properties:
+        name:
+          type: string
+          example: Academic Translation
+        language:
+          type: string
+          example: id
+        content:
+          type: string
+          description: Exact UTF-8 content of SKILL.md
+    RulesDocument:
+      type: object
+      required:
+        - name
+        - content
+      properties:
+        name:
+          type: string
+          example: Rules.yaml
+        content:
+          type: string
+          description: Exact UTF-8 content of Rules.yaml
