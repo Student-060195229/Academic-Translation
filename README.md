@@ -372,7 +372,7 @@ Repository ini dapat digunakan untuk:
 
 ## Lisensi
 
-Proyek ini menggunakan **Academic Use License (AUL) 1.0**. Lisensi ini membatasi penggunaan untuk tujuan akademik, edukasi, riset, dan non-komersial.
+Proyek ini menggunakan **Academic Use License (AUL) 2.1.0**. Lisensi ini membatasi penggunaan untuk tujuan akademik, edukasi, riset, dan non-komersial.
 
 Rincian lengkap tersedia pada berkas [`LICENSE`](LICENSE). Penggunaan komersial memerlukan izin tertulis terpisah dari pemilik hak cipta.
 
