@@ -63,6 +63,7 @@ Academic-Translation/
 │   └── README.md
 ├── tests/
 │   └── test_project.py       # Pengujian kualitas proyek
+├── HISTORI.md                # Sejarah latar belakang dan perkembangan proyek
 ├── LICENSE                   # Lisensi Academic Use License (AUL) 1.0
 ├── Program.py                # Pemuat spesifikasi skill
 ├── README.md                 # Dokumentasi proyek
@@ -115,6 +116,18 @@ Memastikan konfigurasi `Program.py` tetap sinkron dengan struktur skill saat rep
 ### `tests/test_project.py`
 
 Memeriksa ketersediaan `SKILL.md`, kesesuaian pemuatan skill oleh `Program.py`, dan keberadaan bagian penting pada `Rules.yaml`.
+
+## Sejarah Proyek
+
+Academic Translation bermula dari kebutuhan Pondok Pesantren Darul Ihsan
+Madiun untuk menerjemahkan modul kurikulum berbahasa Arab. Pengalaman pada
+versi penerjemahan pertama yang belum lengkap menjadi dasar pengembangan
+pendekatan terstruktur berdasarkan prinsip **memahami sebelum
+menerjemahkan**.
+
+Riwayat latar belakang, penyusunan metode, perluasan penggunaan pada
+berbagai platform AI, prinsip proyek, visi jangka panjang, dan catatan
+kronologinya terdokumentasi pada [`HISTORI.md`](HISTORI.md).
 
 ## Prinsip Penerjemahan
 
