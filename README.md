@@ -1,14 +1,6 @@
 # Academic Translation
 
-Proyek ini menyediakan dua skill untuk teks Arab–Indonesia: **Arabic Translation** untuk menerjemahkan dan **Translation checking** untuk memeriksa hasil terjemahan.
-
-Proyek ini memprioritaskan:
-
-- kesetiaan terhadap teks sumber;
-- ketepatan makna dan struktur;
-- konsistensi istilah syar'i;
-- kelengkapan terjemahan; dan
-- Bahasa Indonesia yang formal, edukatif, dan layak digunakan dalam kurikulum pesantren.
+Proyek ini menyediakan dua skill untuk pengolahan teks berbahasa Arab: **Arabic Translation** untuk menerjemahkan teks Arab ke Bahasa Indonesia secara setia dan terstruktur, serta **Translation checking** untuk memeriksa dan mengaudit hasil terjemahan bahasa Arab ke bahasa target secara menyeluruh. Dalam pelaksanaannya, proyek ini memprioritaskan kesetiaan terhadap teks sumber, ketepatan makna dan struktur, konsistensi istilah syar'i, kelengkapan terjemahan, serta penggunaan bahasa target yang baku, formal, edukatif, dan layak digunakan dalam kurikulum pendidikan maupun pesantren.
 
 > **Aman Makna | Aman Teks | Aman Struktur | Aman Istilah | Layak Kurikulum**
 
