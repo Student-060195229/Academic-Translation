@@ -251,7 +251,11 @@ export PLUGIN_BASE_URL="https://translation.example.org"
 export PLUGIN_CONTACT_EMAIL="maintainer@example.org"
 ```
 
-Kemudian impor `https://<host-deployment>/openapi.yaml` sebagai Action pada konfigurasi GPT, dan tempelkan isi `SKILL.md` asli ke instruksi GPT.
+Kemudian impor `https://<host-deployment>/openapi.yaml` sebagai Action pada
+konfigurasi GPT. Agar GPT mendukung **kedua** skill, ikuti petunjuk di
+[`chatgpt-plugin/README.md`](chatgpt-plugin/README.md#instruksi-gpt-untuk-kedua-skill).
+Mengimpor OpenAPI saja hanya menyediakan empat operasi pengambilan materi;
+itu tidak otomatis memasang atau mengaktifkan instruksi kedua skill.
 
 Untuk deploy dengan Docker:
 

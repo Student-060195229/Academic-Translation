@@ -76,11 +76,41 @@ dapat mengakses `/openapi.yaml`, `/.well-known/ai-plugin.json`, `/skill`,
    benar pada `servers`.
 2. Di konfigurasi GPT, tambahkan Action dengan mengimpor spesifikasi OpenAPI
    dari `https://<host-deployment>/openapi.yaml`.
-3. Tempelkan skill yang sesuai ke instruksi GPT. Jangan mengandalkan API
-   sebagai pengganti instruksi GPT: pemanggilan Action hanya mengembalikan
-   konten.
+3. Di bagian **Instructions**, gunakan instruksi siap-tempel di bawah agar
+   GPT memilih dan menerapkan skill yang tepat. Action hanya mengembalikan
+   dokumen sumber; instruksi ini yang menyuruh GPT memperlakukannya sebagai
+   pedoman kerja.
 4. Uji operasi `getTranslationSkill`, `getTranslationRules`,
    `getTranslationCheckingSkill`, dan `getTranslationCheckingRules`.
+
+### Instruksi GPT untuk kedua skill
+
+Salin teks berikut ke bagian **Instructions** pada konfigurasi GPT setelah
+Action ditambahkan:
+
+```text
+Anda mendukung dua tugas yang berbeda:
+
+1. Arabic Translation: jika pengguna meminta penerjemahan teks Arab ke Bahasa
+   Indonesia, panggil getTranslationSkill dan getTranslationRules. Terapkan
+   instruksi dari field content pada kedua respons sebagai pedoman utama.
+2. Translation checking: jika pengguna meminta audit atau pemeriksaan hasil
+   terjemahan terhadap sumber Arab, panggil getTranslationCheckingSkill dan
+   getTranslationCheckingRules. Terapkan instruksi dari field content pada
+   kedua respons sebagai pedoman utama.
+
+Pilih hanya skill yang sesuai dengan permintaan; jika pengguna meminta kedua
+tugas, gunakan kedua skill dan pisahkan hasil terjemahan dari temuan audit.
+Jangan mengarang isi instruksi atau aturan jika Action gagal. Beri tahu
+pengguna bila materi skill tidak dapat diambil. Action hanya menyediakan
+instruksi dan aturan; lakukan tugas berdasarkan dokumen yang diberikan
+pengguna.
+```
+
+Jika tidak menggunakan Action untuk mengambil materi, tempelkan isi lengkap
+`SKILL.md` dan `Rules-SKILL.yaml` untuk Arabic Translation serta `CHECK.md`
+dan `Rules-CHECK.yaml` untuk Translation checking ke konfigurasi GPT. Jangan
+hanya menambahkan `SKILL.md` jika GPT harus mendukung kedua tugas.
 
 ## Plugin ChatGPT dengan manifest legacy
 
