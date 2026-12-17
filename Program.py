@@ -3,7 +3,7 @@
 Pemuatan spesifikasi Arabic Translation.
 
 SKILL.md adalah satu-sumber-kebenaran untuk instruksi skill.
-Aturan terstruktur disimpan secara terpisah pada Rules.yaml.
+Aturan terstruktur Arabic Translation disimpan pada Rules-SKILL.yaml.
 """
 
 from pathlib import Path

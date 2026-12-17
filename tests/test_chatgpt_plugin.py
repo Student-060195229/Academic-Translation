@@ -37,7 +37,17 @@ class ChatGPTPluginTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
             response.json()["content"],
-            (ROOT / "Rules.yaml").read_text(encoding="utf-8"),
+            (ROOT / "Rules-SKILL.yaml").read_text(encoding="utf-8"),
+        )
+
+    def test_translation_checking_rules_endpoint_returns_rules(self):
+        response = self.client.get("/translation-checking/rules")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["name"], "Rules-CHECK.yaml")
+        self.assertEqual(
+            response.json()["content"],
+            (ROOT / "Rules-CHECK.yaml").read_text(encoding="utf-8"),
         )
 
     def test_translation_checking_endpoint_returns_skill(self):
@@ -47,7 +57,7 @@ class ChatGPTPluginTests(unittest.TestCase):
         self.assertEqual(response.json()["name"], "Translation checking")
         self.assertEqual(
             response.json()["content"],
-            (ROOT / "translation-checking" / "SKILL.md").read_text(
+            (ROOT / "CHECK.md").read_text(
                 encoding="utf-8"
             ),
         )
@@ -76,6 +86,7 @@ class ChatGPTPluginTests(unittest.TestCase):
         self.assertEqual(openapi_response.status_code, 200)
         self.assertIn("url: https://translation.example.org", openapi_response.text)
         self.assertIn("/translation-checking:", openapi_response.text)
+        self.assertIn("/translation-checking/rules:", openapi_response.text)
         self.assertNotIn("YOUR_PUBLIC_DOMAIN", openapi_response.text)
 
     def test_archive_contains_original_skill_and_plugin_integration(self):
@@ -87,7 +98,9 @@ class ChatGPTPluginTests(unittest.TestCase):
                 names = set(archive.namelist())
                 self.assertIn("SKILL.md", names)
                 self.assertIn("translation-checking/SKILL.md", names)
-                self.assertIn("Rules.yaml", names)
+                self.assertIn("CHECK.md", names)
+                self.assertIn("Rules-SKILL.yaml", names)
+                self.assertIn("Rules-CHECK.yaml", names)
                 self.assertIn("chatgpt-plugin/ai-plugin.json.template", names)
                 self.assertIn("chatgpt-plugin/openapi.yaml", names)
                 self.assertIn("chatgpt-plugin/app/main.py", names)
@@ -98,7 +111,7 @@ class ChatGPTPluginTests(unittest.TestCase):
                 )
                 self.assertEqual(
                     archive.read("translation-checking/SKILL.md"),
-                    (ROOT / "translation-checking" / "SKILL.md").read_bytes(),
+                    (ROOT / "CHECK.md").read_bytes(),
                 )
 
 

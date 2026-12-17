@@ -9,10 +9,9 @@ from fastapi.responses import JSONResponse, Response
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SKILL_PATH = PROJECT_ROOT / "SKILL.md"
-TRANSLATION_CHECKING_PATH = (
-    PROJECT_ROOT / "translation-checking" / "SKILL.md"
-)
-RULES_PATH = PROJECT_ROOT / "Rules.yaml"
+TRANSLATION_CHECKING_PATH = PROJECT_ROOT / "CHECK.md"
+RULES_PATH = PROJECT_ROOT / "Rules-SKILL.yaml"
+TRANSLATION_CHECKING_RULES_PATH = PROJECT_ROOT / "Rules-CHECK.yaml"
 OPENAPI_PATH = PROJECT_ROOT / "chatgpt-plugin" / "openapi.yaml"
 MANIFEST_TEMPLATE_PATH = (
     PROJECT_ROOT / "chatgpt-plugin" / "ai-plugin.json.template"
@@ -85,10 +84,21 @@ def get_translation_checking_skill() -> dict[str, str]:
     }
 
 
+@app.get(
+    "/translation-checking/rules",
+    operation_id="getTranslationCheckingRules",
+)
+def get_translation_checking_rules() -> dict[str, str]:
+    return {
+        "name": "Rules-CHECK.yaml",
+        "content": _read_source(TRANSLATION_CHECKING_RULES_PATH),
+    }
+
+
 @app.get("/rules", operation_id="getTranslationRules")
 def get_rules() -> dict[str, str]:
     return {
-        "name": "Rules.yaml",
+        "name": "Rules-SKILL.yaml",
         "content": _read_source(RULES_PATH),
     }
 

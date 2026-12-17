@@ -1,10 +1,10 @@
 ---
-name: audit-terjemahan-arab
+name: translation-checking
 description: >-
   Melakukan audit menyeluruh terjemahan dokumen bahasa Arab (PDF/teks sumber) ke bahasa target (Word/teks terjemahan) secara langsung dalam satu kali instruksi (one-shot execution), mencakup akurasi makna (Nahwu dan Sharaf), kaidah baku bahasa target, kelayakan pedagogis/audiens sasaran, serta kelengkapan dokumen.
 ---
 
-# Audit Terjemahan Arab ke Bahasa Target (Eksekusi Langsung)
+# Translation checking — Audit Terjemahan Arab ke Bahasa Target
 
 Melakukan audit menyeluruh dan sistematis terhadap dokumen terjemahan **bahasa target** (dokumen Word/teks) dengan menjadikan dokumen sumber berbahasa Arab (PDF/teks asli) sebagai acuan kebenaran utama, serta menilai kelayakannya bagi **jenjang pendidikan atau audiens sasaran** yang ditentukan pengguna. Seluruh proses dieksekusi langsung dari awal hingga akhir dalam satu kali instruksi tanpa berhenti meminta konfirmasi.
 
@@ -149,4 +149,3 @@ Tentukan salah satu status kelayakan akhir berikut beserta alasan lengkap berdas
 1. **Tanpa Jeda Konfirmasi:** Jangan pernah merespons hanya dengan rencana pemeriksaan lalu menunggu pengguna menjawab "Lanjut". Langsung kerjakan seluruh audit saat itu juga.
 2. **Fokus pada Kesalahan:** Jangan menulis ulang seluruh dokumen Word, jangan menyalin seluruh isi buku ke laporan audit, dan jangan memberikan usulan revisi pada bagian yang sudah benar.
 3. **Verifikasi Ketat:** Jangan mengarang persentase akurasi, jangan menebak teks yang tidak terbaca, dan pastikan setiap rekomendasi memiliki dasar perbandingan langsung dengan teks Arab asli.
-

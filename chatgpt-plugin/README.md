@@ -2,9 +2,11 @@
 
 Direktori ini menyediakan API baca-saja untuk menghubungkan skill dalam proyek
 Academic Translation ke GPT Actions dan format plugin ChatGPT lama. API
-menyajikan instruksi Arabic Translation dan Translation checking dari repository;
-berkas sumber tersebut
-tidak disalin, ditulis ulang, atau diubah.
+menyajikan instruksi Arabic Translation dan Translation checking dari repository
+apa adanya.
+
+Sumber Arabic Translation adalah `SKILL.md` dan `Rules-SKILL.yaml`. Sumber
+Translation checking adalah `CHECK.md` dan `Rules-CHECK.yaml`.
 
 ## Format arsip
 
@@ -38,8 +40,8 @@ python -m pip install -r chatgpt-plugin/requirements.txt
 uvicorn main:app --app-dir chatgpt-plugin/app --host 127.0.0.1 --port 8000
 ```
 
-`GET /healthz`, `GET /skill`, `GET /translation-checking`, dan `GET /rules`
-tersedia di lokal. Manifest dan
+`GET /healthz`, `GET /skill`, `GET /rules`, `GET /translation-checking`, dan
+`GET /translation-checking/rules` tersedia di lokal. Manifest dan
 spesifikasi OpenAPI memerlukan konfigurasi URL HTTPS publik dan email kontak:
 
 ```bash
@@ -65,7 +67,8 @@ docker run --rm -p 8000:8000 \
 Pasang reverse proxy/TLS atau gunakan platform hosting yang memberikan HTTPS,
 lalu arahkan `PLUGIN_BASE_URL` ke URL publik yang sama. Pastikan URL tersebut
 dapat mengakses `/openapi.yaml`, `/.well-known/ai-plugin.json`, `/skill`,
-`/translation-checking`, `/rules`, dan `/healthz`.
+`/rules`, `/translation-checking`, `/translation-checking/rules`, dan
+`/healthz`.
 
 ## GPT Actions
 
@@ -76,8 +79,8 @@ dapat mengakses `/openapi.yaml`, `/.well-known/ai-plugin.json`, `/skill`,
 3. Tempelkan skill yang sesuai ke instruksi GPT. Jangan mengandalkan API
    sebagai pengganti instruksi GPT: pemanggilan Action hanya mengembalikan
    konten.
-4. Uji operasi `getTranslationSkill`, `getTranslationCheckingSkill`, dan
-   `getTranslationRules`.
+4. Uji operasi `getTranslationSkill`, `getTranslationRules`,
+   `getTranslationCheckingSkill`, dan `getTranslationCheckingRules`.
 
 ## Plugin ChatGPT dengan manifest legacy
 

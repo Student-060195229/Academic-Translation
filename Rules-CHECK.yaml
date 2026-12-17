@@ -1,4 +1,4 @@
-name: audit-terjemahan-arab
+name: translation-checking
 version: "1.0.0"
 language: id
 source_language: ar
@@ -10,7 +10,7 @@ domain:
   - Educational Material QA
   - Target Language Proofreading
 
-title: "Audit Terjemahan Arab ke Bahasa Target (Eksekusi Langsung)"
+title: "Translation checking — Audit Terjemahan Arab ke Bahasa Target"
 
 description: >
   Skill audit menyeluruh untuk membandingkan dokumen sumber berbahasa Arab

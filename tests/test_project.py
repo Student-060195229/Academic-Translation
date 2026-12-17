@@ -20,7 +20,7 @@ class ProjectQualityTests(unittest.TestCase):
         self.assertEqual(Program.SKILL, skill_text)
 
     def test_rules_yaml_exists_and_has_required_sections(self):
-        rules_file = ROOT / "Rules.yaml"
+        rules_file = ROOT / "Rules-SKILL.yaml"
         self.assertTrue(rules_file.is_file())
         rules = rules_file.read_text(encoding="utf-8")
         for required in (
@@ -54,9 +54,13 @@ class ProjectQualityTests(unittest.TestCase):
         )
         self.assertIn(
             "name: translation-checking",
+            (ROOT / "CHECK.md").read_text(encoding="utf-8"),
+        )
+        self.assertEqual(
             (ROOT / "translation-checking" / "SKILL.md").read_text(
                 encoding="utf-8"
             ),
+            (ROOT / "CHECK.md").read_text(encoding="utf-8"),
         )
 
 
