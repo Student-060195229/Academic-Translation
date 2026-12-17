@@ -1,0 +1,69 @@
+name: audit-terjemahan-arab
+version: "1.0.0"
+language: id
+source_language: ar
+target_language: auto-detect
+domain:
+  - Arabic
+  - Translation Audit
+  - Classical Islamic Literature
+  - Educational Material QA
+  - Target Language Proofreading
+
+title: "Audit Terjemahan Arab ke Bahasa Target (Eksekusi Langsung)"
+
+description: >
+  Skill audit menyeluruh untuk membandingkan dokumen sumber berbahasa Arab
+  (PDF/teks asli) dengan dokumen terjemahan dalam bahasa target (Word/teks)
+  secara one-shot dari awal sampai akhir, mencakup akurasi Nahwu/Sharaf,
+  kaidah baku bahasa target, kelayakan pedagogis/audiens sasaran, dan
+  kelengkapan dokumen.
+
+primary_method: "Source-Truth One-Shot Audit"
+
+priority_order:
+  - source_accuracy_nahwu_sharaf
+  - completeness_and_traceability
+  - target_language_standard_compliance
+  - terminology_and_transliteration_consistency
+  - audience_pedagogical_fit
+
+workflow:
+  - stage_1_document_mapping:
+      - detect_target_language_and_official_standard
+      - detect_audience_or_education_level
+      - verify_readability_and_page_counts
+      - map_chapter_and_page_correspondence
+  - stage_2_full_document_audit:
+      - translation_accuracy
+      - target_language_quality
+      - audience_pedagogical_appropriateness
+      - completeness_and_consistency
+  - stage_3_structured_audit_report:
+      - executive_summary_and_mapping
+      - full_error_findings_table_A001_onwards
+      - completeness_audit
+      - audience_suitability_evaluation
+      - prioritized_revision_recommendations
+      - final_readiness_verdict
+
+error_categories:
+  - Kritis
+  - Mayor
+  - Minor
+  - Pedagogis
+  - Konsistensi
+
+verdict_options:
+  - "Layak digunakan tanpa revisi."
+  - "Layak digunakan dengan revisi minor."
+  - "Layak digunakan setelah revisi mayor."
+  - "Belum layak digunakan untuk audiens/jenjang sasaran."
+
+gotchas:
+  - no_confirmation_pause_execute_one_shot
+  - focus_only_on_errors_do_not_rewrite_full_document
+  - never_fabricate_accuracy_percentages_or_unreadable_text
+  - mark_unreadable_arabic_as_PERLU_VERIFIKASI
+
+final_standard: "AKURAT SUMBER — BAKU BAHASA TARGET — LENGKAP — KONSISTEN — LAYAK SASARAN"
