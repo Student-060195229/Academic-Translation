@@ -25,7 +25,7 @@ Gunakan **Arabic Translation** untuk membuat terjemahan. Setelah itu, bila perlu
 Repository ini menyediakan spesifikasi umum sekaligus paket siap digunakan untuk Claude:
 
 - `SKILL.md` adalah sumber utama instruksi **Arabic Translation**;
-- `claude-skill/` adalah paket skill **Arabic Translation** untuk Claude;
+- `arabic-translation/` adalah paket skill **Arabic Translation** untuk Claude dan integrator berbasis format Gemini;
 - `CHECK.md` memuat instruksi **Translation checking**;
 - `translation-checking/` menyediakan paket skill checker untuk Claude;
 - `.claude-plugin/` mendaftarkan kedua skill untuk integrasi Claude;
@@ -43,14 +43,15 @@ Academic-Translation/
 ├── .github/
 │   └── workflows/
 │       └── quality.yml        # Pemeriksaan sinkronisasi dan pengujian otomatis
-├── claude-skill/
+├── arabic-translation/
 │   ├── README.md             # Petunjuk instalasi paket Claude
 │   └── SKILL.md              # Skill Arabic Translation untuk Claude
 ├── CHECK.md                  # Instruksi Translation checking
 ├── Rules-CHECK.yaml          # Aturan terstruktur Translation checking
 ├── Rules-SKILL.yaml          # Aturan terstruktur Arabic Translation
 ├── translation-checking/
-│   └── SKILL.md              # Paket Claude dari CHECK.md
+│   ├── README.md             # Petunjuk instalasi paket Claude/Gemini
+│   └── SKILL.md              # Paket Claude/Gemini dari CHECK.md
 ├── chatgpt-plugin/
 │   ├── app/main.py           # API FastAPI baca-saja
 │   ├── openapi.yaml          # Spesifikasi untuk GPT Actions
@@ -58,9 +59,14 @@ Academic-Translation/
 │   ├── Dockerfile
 │   └── README.md             # Petunjuk integrasi ChatGPT
 ├── dist/
-│   └── Academic-Translation-ChatGPT-Plugin.zip
+│   ├── Academic-Translation-ChatGPT-Plugin.zip
+│   ├── arabic-translation.zip
+│   └── translation-checking.zip
 ├── scripts/
-│   ├── sync_skill.py         # Sinkronisasi pemeriksaan Program.py
+│   ├── sync_skill.py         # Sinkronisasi sumber, Program.py, dan paket
+│   ├── validate_structure.py # Validasi struktur dan arsip
+│   ├── package_skills.py     # Pembuatan ZIP per skill
+│   ├── package_chatgpt_plugin.py
 │   └── README.md
 ├── tests/
 │   └── test_project.py       # Pengujian kualitas proyek
@@ -82,7 +88,7 @@ Sumber utama yang memuat identitas, ruang lingkup, prinsip penerjemahan, hierark
 
 Metadata terstruktur masing-masing untuk Arabic Translation dan Translation checking.
 
-### `claude-skill/`
+### `arabic-translation/`
 
 Paket **Arabic Translation** untuk Claude, berisi `SKILL.md` beserta petunjuk penggunaannya.
 
@@ -115,11 +121,14 @@ Memuat teks `SKILL.md` melalui fungsi `get_skill()` dan variabel `SKILL` untuk k
 
 ### `scripts/sync_skill.py`
 
-Memastikan konfigurasi `Program.py` tetap sinkron dengan struktur skill saat repo diperbarui.
+Memastikan `Program.py` sinkron dengan `SKILL.md` dan isi inti paket
+`arabic-translation/SKILL.md` serta `translation-checking/SKILL.md` sinkron
+dengan sumber utamanya. Skrip tidak menimpa `SKILL.md` atau `CHECK.md`.
 
-### `tests/test_project.py`
+### `tests/`
 
-Memeriksa ketersediaan instruksi dan aturan untuk kedua skill serta kesesuaian pemuatan Arabic Translation oleh `Program.py`.
+Memeriksa ketersediaan instruksi dan aturan, sinkronisasi paket, manifest,
+endpoint ChatGPT, validasi struktur, dan kasus instruksi dua skill.
 
 ## Sejarah Proyek
 
@@ -198,15 +207,15 @@ Untuk membandingkan beberapa versi terjemahan, gunakan **Translation checking**.
 ### Claude.ai atau Claude Desktop
 
 1. Unduh repository sebagai ZIP atau lakukan clone.
-2. Buat ZIP terpisah untuk skill [Arabic Translation](claude-skill/) dan [Translation checking](translation-checking/); masing-masing ZIP harus memuat `SKILL.md` di root folder skill.
+2. Jalankan `python scripts/package_skills.py`, lalu dapatkan ZIP terpisah [Arabic Translation](dist/arabic-translation.zip) dan [Translation checking](dist/translation-checking.zip); ZIP nama folder induk harus sama dengan `name:` frontmatter, yaitu `arabic-translation/SKILL.md` dan `translation-checking/SKILL.md`.
 3. Buka **Customize > Skills** pada akun Claude, lalu unggah ZIP paket skill.
 4. Ulangi proses unggah untuk kedua ZIP, lalu aktifkan Arabic Translation dan Translation checking sesuai kebutuhan.
 
-Detail lengkap tersedia pada [`claude-skill/README.md`](claude-skill/README.md).
+Detail lengkap tersedia pada [`arabic-translation/README.md`](arabic-translation/README.md).
 
 ### Claude Code
 
-Salin folder `claude-skill` ke salah satu lokasi berikut:
+Salin folder `arabic-translation` ke salah satu lokasi berikut:
 
 ```text
 .claude/skills/arabic-translation/
@@ -304,6 +313,27 @@ Periksa sinkronisasi skill:
 python scripts/sync_skill.py --check
 ```
 
+Validasi struktur, manifest, YAML, endpoint, frontmatter, dan isi arsip:
+
+```bash
+python scripts/validate_structure.py
+```
+
+Buat ZIP mandiri per skill dan paket integrasi ChatGPT:
+
+```bash
+python scripts/package_skills.py
+python scripts/package_chatgpt_plugin.py
+```
+
+## Kebijakan folder `dist/`
+
+Folder `dist/` disimpan di Git agar paket rilis dapat ditelusuri. Proses build
+menimpa paket bernama yang sama dan tidak menghapus arsip lama yang berbeda
+nama. Sebelum rilis, pemeriksaan validasi membandingkan isi paket terhadap
+sumber terbaru dan menandai paket kedaluwarsa. Rilis dapat menyimpan paket lama
+sebagai artefak historis; arsip lama tidak boleh dianggap paket rilis saat ini.
+
 Perbarui file konfigurasi bila skrip mendeteksi ketidaksesuaian:
 
 ```bash
@@ -378,7 +408,7 @@ mengurangi teks yang tidak diberikan pengguna.
 
 ### Ringkas untuk Claude
 
-Untuk integrasi Claude, gunakan paket [`claude-skill`](claude-skill/) untuk Arabic Translation dan folder [`translation-checking`](translation-checking/) untuk Translation checking. Sumber utama checker adalah [`CHECK.md`](CHECK.md) beserta [`Rules-CHECK.yaml`](Rules-CHECK.yaml); manifest [`.claude-plugin`](.claude-plugin/) mendaftarkan keduanya.
+Untuk integrasi Claude, gunakan paket [`arabic-translation`](arabic-translation/) untuk Arabic Translation dan folder [`translation-checking`](translation-checking/) untuk Translation checking. Sumber utama checker adalah [`CHECK.md`](CHECK.md) beserta [`Rules-CHECK.yaml`](Rules-CHECK.yaml); manifest [`.claude-plugin`](.claude-plugin/) mendaftarkan keduanya.
 
 ## Kegunaan
 
@@ -397,6 +427,15 @@ Repository ini dapat digunakan untuk:
 Proyek ini menggunakan **Academic Use License (AUL) 2.1.0**. Lisensi ini membatasi penggunaan untuk tujuan akademik, edukasi, riset, dan non-komersial.
 
 Rincian lengkap tersedia pada berkas [`LICENSE`](LICENSE). Penggunaan komersial memerlukan izin tertulis terpisah dari pemilik hak cipta.
+
+Versi manifest plugin saat ini adalah `2.2.0`; versi API dan lisensi dipertahankan terpisah
+agar perubahan instruksi tidak salah disamakan dengan perubahan lisensi.
+
+Arsitektur saat ini cukup modular untuk menambah skill baru. Sumber utama dan aturan
+harus dipisahkan per skill, sedangkan manifest, validator, sinkronisasi, dan packaging
+dapat diperluas sebagai standar bersama. Penambahan skill seperti Arabic Comprehension,
+Grammar Analysis, atau Terminology Management sebaiknya memakai pola folder,
+`SKILL.md`/`CHECK.md`, `Rules-*.yaml`, serta tes dan paket ZIP tersendiri.
 
 ## Catatan
 

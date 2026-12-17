@@ -97,7 +97,6 @@ class ChatGPTPluginTests(unittest.TestCase):
             with ZipFile(archive_path) as archive:
                 names = set(archive.namelist())
                 self.assertIn("SKILL.md", names)
-                self.assertIn("translation-checking/SKILL.md", names)
                 self.assertIn("CHECK.md", names)
                 self.assertIn("Rules-SKILL.yaml", names)
                 self.assertIn("Rules-CHECK.yaml", names)
@@ -110,7 +109,7 @@ class ChatGPTPluginTests(unittest.TestCase):
                     (ROOT / "SKILL.md").read_bytes(),
                 )
                 self.assertEqual(
-                    archive.read("translation-checking/SKILL.md"),
+                    archive.read("CHECK.md"),
                     (ROOT / "CHECK.md").read_bytes(),
                 )
 

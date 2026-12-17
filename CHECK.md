@@ -1,7 +1,7 @@
 ---
 name: translation-checking
 description: >-
-  Melakukan audit menyeluruh terjemahan dokumen bahasa Arab (PDF/teks sumber) ke bahasa target (Word/teks terjemahan) secara langsung dalam satu kali instruksi (one-shot execution), mencakup akurasi makna (Nahwu dan Sharaf), kaidah baku bahasa target, kelayakan pedagogis/audiens sasaran, serta kelengkapan dokumen.
+  Aktifkan saat pengguna memberikan teks atau dokumen sumber Arab beserta hasil terjemahan untuk diaudit secara one-shot, mencakup akurasi makna Nahwu/Sharaf, kaidah bahasa target, kelengkapan, konsistensi, dan kelayakan audiens.
 ---
 
 # Translation checking — Audit Terjemahan Arab ke Bahasa Target

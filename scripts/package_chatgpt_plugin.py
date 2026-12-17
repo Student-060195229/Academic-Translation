@@ -20,16 +20,26 @@ def create_archive(root: Path, output: Path) -> Path:
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
 
+    source_files = [
+        "SKILL.md",
+        "CHECK.md",
+        "Rules-SKILL.yaml",
+        "Rules-CHECK.yaml",
+        "chatgpt-plugin/ai-plugin.json.template",
+        "chatgpt-plugin/openapi.yaml",
+        "chatgpt-plugin/app/main.py",
+        "chatgpt-plugin/README.md",
+        "chatgpt-plugin/requirements.txt",
+        "chatgpt-plugin/requirements-dev.txt",
+        "chatgpt-plugin/Dockerfile",
+    ]
+
     with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
-        for path in sorted(root.rglob("*")):
-            if (
-                not path.is_file()
-                or path.resolve() == output
-                or EXCLUDED_PARTS.intersection(path.relative_to(root).parts)
-                or path.suffix in {".pyc", ".pyo"}
-            ):
-                continue
-            archive.write(path, path.relative_to(root).as_posix())
+        for relative in source_files:
+            path = root / relative
+            if not path.is_file():
+                raise FileNotFoundError(f"File sumber paket ChatGPT tidak ditemukan: {relative}")
+            archive.write(path, relative)
 
     return output
 

@@ -9,6 +9,21 @@ info:
 servers:
   - url: https://YOUR_PUBLIC_DOMAIN
 paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      summary: Check API health
+      responses:
+        "200":
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
   /skill:
     get:
       operationId: getTranslationSkill

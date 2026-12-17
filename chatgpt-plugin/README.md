@@ -17,10 +17,10 @@ Archive ChatGPT. Dari root repository, jalankan:
 python scripts/package_chatgpt_plugin.py
 ```
 
-Arsip dibuat di `dist/Academic-Translation-ChatGPT-Plugin.zip`. Isi proyek
-diletakkan langsung di akar ZIP; direktori `.git`, cache, dan arsip hasil
-sebelumnya tidak disertakan. Gunakan berkas ZIP tersebut pada alur unggah
-Plugin Archive di ChatGPT.
+Arsip dibuat di `dist/Academic-Translation-ChatGPT-Plugin.zip`. Paket berisi
+daftar file sumber dan integrasi terbaru yang dibutuhkan; `.git`, cache,
+temporary files, dan arsip lama tidak disertakan. Gunakan berkas ZIP tersebut
+pada alur unggah Plugin Archive di ChatGPT.
 
 Arsip menyertakan OpenAPI untuk GPT Actions serta komponen plugin lama. Jika
 deploy target meminta endpoint API eksternal, konfigurasi `PLUGIN_BASE_URL`

@@ -43,14 +43,16 @@ class ProjectQualityTests(unittest.TestCase):
                 encoding="utf-8"
             )
         )
-        expected_skills = ["./claude-skill", "./translation-checking"]
+        expected_skills = ["./arabic-translation", "./translation-checking"]
 
         self.assertEqual(plugin["name"], "academic-translation")
         self.assertEqual(plugin["skills"], expected_skills)
+        self.assertEqual(plugin["version"], "2.2.0")
         self.assertEqual(marketplace["plugins"][0]["skills"], expected_skills)
+        self.assertEqual(marketplace["plugins"][0]["version"], "2.2.0")
         self.assertIn(
             "name: arabic-translation",
-            (ROOT / "claude-skill" / "SKILL.md").read_text(encoding="utf-8"),
+            (ROOT / "arabic-translation" / "SKILL.md").read_text(encoding="utf-8"),
         )
         self.assertIn(
             "name: translation-checking",

@@ -1,7 +1,7 @@
 ---
 name: arabic-translation
 description: >-
-  Terjemahkan teks Arab, khususnya kitab kuning dan literatur Islam klasik, ke Bahasa Indonesia secara setia, formal, dan konsisten.
+  Aktifkan saat pengguna memberikan teks Arab, kitab kuning, atau literatur Islam klasik untuk diterjemahkan ke Bahasa Indonesia secara setia, formal, lengkap, dan konsisten istilah syar'i.
 ---
 
 # Skill: Arabic Translation — Penerjemah Kitab Kuning Arab–Indonesia
