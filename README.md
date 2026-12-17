@@ -1,6 +1,6 @@
 # Academic Translation
 
-Skill AI untuk penerjemahan akademis dari bahasa Arab ke Bahasa Indonesia, khususnya teks kitab kuning dan literatur Islam klasik.
+Proyek ini menyediakan dua skill untuk teks Arab–Indonesia: **Arabic Translation** untuk menerjemahkan dan **Translation checking** untuk memeriksa hasil terjemahan.
 
 Proyek ini memprioritaskan:
 
@@ -14,25 +14,28 @@ Proyek ini memprioritaskan:
 
 ## Ringkasan
 
-Academic Translation bukan alat peringkas, penafsir, pensyarah, atau editor isi kitab. Skill ini berfungsi untuk memindahkan teks Arab yang diberikan pengguna ke Bahasa Indonesia tanpa menambah, mengurangi, menggeser, atau melampaui teks sumber.
+Academic Translation bukan alat peringkas, penafsir, pensyarah, atau editor isi kitab. Proyek ini memuat dua skill yang terpisah:
 
-Fitur utamanya meliputi:
+- **Arabic Translation** menerjemahkan teks Arab ke Bahasa Indonesia secara setia.
+- **Translation checking** memeriksa akurasi terjemahan Bahasa Indonesia terhadap teks Arab sumber.
 
-- penerjemahan Arab–Indonesia dengan pendekatan **Literal–Kontekstual**;
-- pemeliharaan urutan kalimat dan hubungan gramatikal;
-- penjagaan negasi, pengecualian, penegasan, subjek, objek, dan rujukan dhamir;
-- konsistensi istilah teknis Islam;
-- penanganan ayat dan hadis tanpa menambah dalil, takhrij, status hadis, atau tafsir;
-- dukungan input teks dan gambar;
-- mode validasi terjemahan, penjelasan, dan perbandingan.
+### Dua skill dalam proyek
+
+| Skill | Kegunaan | Input utama |
+|---|---|---|
+| [Arabic Translation](SKILL.md) | Menerjemahkan teks Arab ke Bahasa Indonesia dengan menjaga makna, struktur, kelengkapan, dan istilah. | Teks Arab atau gambar teks Arab. |
+| [Translation checking](translation-checking/SKILL.md) | Memeriksa terjemahan yang sudah ada, menandai bagian yang tidak akurat, dan menyarankan perbaikan tanpa menulis ulang bagian yang benar. | Teks Arab sumber beserta terjemahan Indonesianya. |
+
+Gunakan **Arabic Translation** untuk membuat terjemahan. Setelah itu, bila perlu, berikan teks Arab dan hasil terjemahannya kepada **Translation checking** untuk pemeriksaan. Skill pemeriksaan tidak menggantikan atau mengubah skill penerjemah; keduanya dapat dipakai secara terpisah.
 
 ## Dukungan Platform
 
 Repository ini menyediakan spesifikasi umum sekaligus paket siap digunakan untuk Claude:
 
-- `SKILL.md` adalah sumber utama instruksi untuk integrasi umum;
-- `claude-skill/` adalah paket skill yang dapat diunggah ke Claude atau dipasang di Claude Code;
-- `.claude-plugin/` memuat manifest plugin dan marketplace untuk integrasi Claude;
+- `SKILL.md` adalah sumber utama instruksi **Arabic Translation**;
+- `claude-skill/` adalah paket skill **Arabic Translation** untuk Claude;
+- `translation-checking/` memuat skill **Translation checking**;
+- `.claude-plugin/` mendaftarkan kedua skill untuk integrasi Claude;
 - `chatgpt-plugin/` menyediakan API FastAPI, OpenAPI/GPT Actions, dan manifest plugin ChatGPT;
 - `Program.py` menyediakan akses spesifikasi melalui Python;
 - `Rules.yaml` memuat metadata dan aturan terstruktur.
@@ -49,7 +52,9 @@ Academic-Translation/
 │       └── quality.yml        # Pemeriksaan sinkronisasi dan pengujian otomatis
 ├── claude-skill/
 │   ├── README.md             # Petunjuk instalasi paket Claude
-│   └── SKILL.md              # Instruksi skill khusus Claude
+│   └── SKILL.md              # Skill Arabic Translation untuk Claude
+├── translation-checking/
+│   └── SKILL.md              # Skill pemeriksaan terjemahan Arab–Indonesia
 ├── chatgpt-plugin/
 │   ├── app/main.py           # API FastAPI baca-saja
 │   ├── openapi.yaml          # Spesifikasi untuk GPT Actions
@@ -67,8 +72,8 @@ Academic-Translation/
 ├── LICENSE                   # Lisensi Academic Use License (AUL) 1.0
 ├── Program.py                # Pemuat spesifikasi skill
 ├── README.md                 # Dokumentasi proyek
-├── Rules.yaml                # Metadata dan aturan terstruktur
-├── SKILL.md                  # Sumber utama instruksi skill
+├── Rules.yaml                # Metadata skill Arabic Translation
+├── SKILL.md                  # Sumber utama skill Arabic Translation
 └── .gitignore
 ```
 
@@ -84,26 +89,30 @@ Metadata terstruktur yang mendokumentasikan nama skill, domain, metode, kebijaka
 
 ### `claude-skill/`
 
-Paket skill Claude yang berisi `SKILL.md` beserta petunjuk penggunaannya. Paket ini dapat diunggah sebagai ZIP atau dipasang secara lokal pada Claude Code.
+Paket **Arabic Translation** untuk Claude, berisi `SKILL.md` beserta petunjuk penggunaannya.
+
+### `translation-checking/`
+
+Skill terpisah untuk membandingkan teks Arab sumber dengan terjemahan Indonesia, menemukan bagian bermasalah, dan menyarankan perbaikannya tanpa mengubah bagian yang sudah akurat.
 
 ### `.claude-plugin/`
 
 Berisi manifest integrasi Claude:
 
-- `plugin.json` mendeskripsikan nama, versi, pemilik, lisensi, dan lokasi skill plugin;
-- `marketplace.json` mendaftarkan plugin dengan nama `academic-translation` sebagai satu skill yang menyediakan terjemahan, validasi, penjelasan, dan perbandingan.
+- `plugin.json` mendeskripsikan proyek Academic Translation dan mendaftarkan kedua skill;
+- `marketplace.json` mendaftarkan Arabic Translation dan Translation checking.
 
 ### `chatgpt-plugin/`
 
 Menyediakan integrasi ChatGPT melalui API baca-saja:
 
-- endpoint `/skill` dan `/rules` mengembalikan isi `SKILL.md` dan `Rules.yaml` secara utuh;
+- endpoint `/skill` mengembalikan **Arabic Translation**, `/translation-checking` mengembalikan **Translation checking**, dan `/rules` mengembalikan `Rules.yaml`;
 - `/openapi.yaml` digunakan sebagai spesifikasi GPT Actions;
 - `/.well-known/ai-plugin.json` menyediakan manifest plugin ChatGPT lama;
 - `Dockerfile` dan dokumentasi menyediakan alur menjalankan serta deploy API;
 - arsip `dist/Academic-Translation-ChatGPT-Plugin.zip` dapat digunakan pada alur Plugin Archive.
 
-API ini hanya menyajikan materi sumber dan tidak melakukan penerjemahan. Instruksi `SKILL.md` tetap harus dimasukkan ke GPT untuk mempertahankan perilaku skill.
+API ini hanya menyajikan materi sumber dan tidak menerjemahkan atau memeriksa teks. Instruksi skill yang sesuai tetap harus dimasukkan ke GPT; gunakan endpoint `/skill` untuk Arabic Translation dan `/translation-checking` untuk Translation checking.
 
 ### `Program.py`
 
@@ -177,32 +186,26 @@ Jika pengguna hanya memberikan teks Arab, output default adalah:
 [hasil terjemahan]
 ```
 
-### Validasi
+### Pemeriksaan terjemahan
 
-Gunakan perintah seperti:
-
-- `Periksa terjemahan ini.`
-- `Validasi terjemahan.`
-- `Cek terjemahan.`
-
-Mode validasi memeriksa makna, kelengkapan, penambahan atau penghilangan unsur, dhamir, subjek, objek, negasi, pengecualian, penegasan, istilah, dan struktur.
+Gunakan **Translation checking** ketika tersedia teks Arab beserta terjemahan Indonesia yang perlu diperiksa. Skill ini melaporkan bagian bermasalah dan usulan perbaikan tanpa menulis ulang bagian yang sudah benar.
 
 ### Penjelasan
 
 Jika pengguna meminta penjelasan, terjemahan dipisahkan dari penjelasan agar komentar tidak tercampur ke dalam teks terjemahan.
 
-### Perbandingan
+### Perbandingan versi
 
-Jika beberapa versi terjemahan diberikan, setiap versi dinilai terutama berdasarkan ketepatan makna, kesetiaan struktur, ketepatan istilah, kelengkapan, dan keterbacaan.
+Untuk membandingkan beberapa versi, gunakan **Translation checking**. Skill ini menilai ketepatan makna, kesetiaan struktur, ketepatan istilah, kelengkapan, dan keterbacaan.
 
 ## Instalasi Claude
 
 ### Claude.ai atau Claude Desktop
 
 1. Unduh repository sebagai ZIP atau lakukan clone.
-2. Buat ZIP yang berisi folder `claude-skill`, dengan `claude-skill/SKILL.md` di dalamnya.
+2. Buat ZIP terpisah untuk skill [Arabic Translation](claude-skill/) dan [Translation checking](translation-checking/); masing-masing ZIP harus memuat `SKILL.md` di root folder skill.
 3. Buka **Customize > Skills** pada akun Claude, lalu unggah ZIP paket skill.
-4. Aktifkan skill dan uji dengan perintah: “Terjemahkan teks Arab ini ke Bahasa Indonesia secara setia.”
+4. Ulangi proses unggah untuk kedua ZIP, lalu aktifkan Arabic Translation dan Translation checking sesuai kebutuhan.
 
 Detail lengkap tersedia pada [`claude-skill/README.md`](claude-skill/README.md).
 
@@ -211,11 +214,18 @@ Detail lengkap tersedia pada [`claude-skill/README.md`](claude-skill/README.md).
 Salin folder `claude-skill` ke salah satu lokasi berikut:
 
 ```text
-.claude/skills/academic-translation/
-~/.claude/skills/academic-translation/
+.claude/skills/arabic-translation/
+~/.claude/skills/arabic-translation/
 ```
 
-Pastikan `SKILL.md` berada di dalam folder `academic-translation`.
+Pastikan `SKILL.md` berada di dalam folder `arabic-translation`.
+
+Untuk skill pemeriksaan, salin folder `translation-checking` ke lokasi sibling:
+
+```text
+.claude/skills/translation-checking/
+~/.claude/skills/translation-checking/
+```
 
 ## Integrasi ChatGPT
 
@@ -321,15 +331,17 @@ GitHub Actions pada `.github/workflows/quality.yml` menjalankan pemeriksaan sink
 
    ```yaml
    ---
-   name: academic-translation
+   name: arabic-translation
    description: Menerjemahkan teks Arab klasik ke Bahasa Indonesia secara setia.
    ---
    ```
 
 4. Di Gemini, buka **Skills > Create > Upload**, pilih folder atau ZIP skill, tinjau isinya, lalu klik **Create**.
 
+Ulangi proses tersebut dengan folder `translation-checking/` untuk menambahkan skill pemeriksaan terjemahan.
+
 ```text
-Buat skill bernama Academic Translation untuk menerjemahkan teks Arab,
+Buat skill bernama Arabic Translation untuk menerjemahkan teks Arab,
 terutama kitab kuning dan literatur Islam klasik, ke Bahasa Indonesia akademis.
 Gunakan sebagai sumber utama:
 https://github.com/Student-060195229/Academic-Translation.git
@@ -343,8 +355,10 @@ pada teks sumber.
 ### Ringkas untuk GPT atau ChatGPT
 
 ```text
-Anda adalah Academic Translation, skill penerjemahan teks Arab, kitab kuning,
-dan literatur Islam klasik ke dalam Bahasa Indonesia.
+Anda adalah Arabic Translation, skill penerjemahan teks Arab, kitab kuning,
+dan literatur Islam klasik ke dalam Bahasa Indonesia. Untuk memeriksa
+terjemahan, gunakan instruksi Translation checking dari endpoint
+`/translation-checking`.
 
 Gunakan repository berikut sebagai sumber utama:
 https://github.com/Student-060195229/Academic-Translation
@@ -356,15 +370,15 @@ mengurangi teks yang tidak diberikan pengguna.
 
 ### Ringkas untuk Claude
 
-Untuk integrasi Claude, gunakan paket [`claude-skill`](claude-skill/) atau manifest dalam [`.claude-plugin`](.claude-plugin/) daripada menyalin instruksi singkat secara terpisah. Paket tersebut memuat instruksi lengkap dan konsisten dengan `SKILL.md`.
+Untuk integrasi Claude, gunakan paket [`claude-skill`](claude-skill/) untuk Arabic Translation, folder [`translation-checking`](translation-checking/) untuk Translation checking, atau manifest dalam [`.claude-plugin`](.claude-plugin/) yang mendaftarkan keduanya.
 
 ## Kegunaan
 
 Repository ini dapat digunakan untuk:
 
-- pengembangan skill AI penerjemah Arab–Indonesia;
+- pengembangan skill AI Arabic Translation dan Translation checking;
 - penyusunan bahan ajar kitab kuning;
-- validasi terjemahan akademik;
+- pemeriksaan terjemahan akademik dengan skill Translation checking;
 - dukungan pengajaran dan kurikulum pesantren;
 - pengembangan integrasi Python atau sistem AI custom instruction;
 - pemasangan sebagai skill atau plugin Claude;
@@ -378,4 +392,4 @@ Rincian lengkap tersedia pada berkas [`LICENSE`](LICENSE). Penggunaan komersial 
 
 ## Catatan
 
-Academic Translation dimaksudkan sebagai alat bantu penerjemahan. Skill ini tidak menggantikan proses editorial, kajian kitab, tafsir, syarah, tarjih, fatwa, atau pertimbangan para ahli.
+Kedua skill Academic Translation dimaksudkan sebagai alat bantu penerjemahan dan pemeriksaan. Keduanya tidak menggantikan proses editorial, kajian kitab, tafsir, syarah, tarjih, fatwa, atau pertimbangan para ahli.

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Pemuatan spesifikasi Academic Translation.
+Pemuatan spesifikasi Arabic Translation.
 
 SKILL.md adalah satu-sumber-kebenaran untuk instruksi skill.
 Aturan terstruktur disimpan secara terpisah pada Rules.yaml.

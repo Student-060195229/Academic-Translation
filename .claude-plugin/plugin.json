@@ -1,6 +1,6 @@
 {
   "name": "academic-translation",
-  "description": "Penerjemah Arab–Indonesia untuk kitab kuning dan literatur Islam klasik yang menjaga kesetiaan makna, struktur, istilah, dan integritas teks.",
+  "description": "Academic Translation: kumpulan skill Arabic Translation dan Translation checking untuk teks Arab–Indonesia.",
   "version": "2.1.0",
   "author": {
     "name": "Student-060195229",
@@ -10,6 +10,7 @@
   "repository": "https://github.com/Student-060195229/Academic-Translation",
   "license": "Academic Use License (AUL)",
   "skills": [
-    "./claude-skill"
+    "./claude-skill",
+    "./translation-checking"
   ]
 }

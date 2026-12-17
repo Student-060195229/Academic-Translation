@@ -1,8 +1,9 @@
 # Integrasi ChatGPT
 
-Direktori ini menyediakan API baca-saja untuk menghubungkan skill Academic
-Translation ke GPT Actions dan format plugin ChatGPT lama. API menyajikan
-`SKILL.md` dan `Rules.yaml` langsung dari repository; berkas sumber tersebut
+Direktori ini menyediakan API baca-saja untuk menghubungkan skill dalam proyek
+Academic Translation ke GPT Actions dan format plugin ChatGPT lama. API
+menyajikan instruksi Arabic Translation dan Translation checking dari repository;
+berkas sumber tersebut
 tidak disalin, ditulis ulang, atau diubah.
 
 ## Format arsip
@@ -23,9 +24,9 @@ Arsip menyertakan OpenAPI untuk GPT Actions serta komponen plugin lama. Jika
 deploy target meminta endpoint API eksternal, konfigurasi `PLUGIN_BASE_URL`
 dan `PLUGIN_CONTACT_EMAIL` tetap harus diisi sesuai domain deployment.
 
-API ini hanya menyajikan materi skill. API tidak menerjemahkan teks sendiri.
-Untuk mempertahankan perilaku skill secara konsisten, masukkan isi `SKILL.md`
-yang asli ke instruksi GPT tanpa perubahan, lalu tambahkan action untuk
+API ini hanya menyajikan materi skill. API tidak menerjemahkan atau memeriksa
+teks sendiri. Untuk mempertahankan perilaku skill secara konsisten, masukkan
+instruksi skill yang sesuai ke konfigurasi GPT, lalu tambahkan action untuk
 mengambil salinan skill atau aturan jika diperlukan.
 
 ## Jalankan lokal
@@ -37,7 +38,8 @@ python -m pip install -r chatgpt-plugin/requirements.txt
 uvicorn main:app --app-dir chatgpt-plugin/app --host 127.0.0.1 --port 8000
 ```
 
-`GET /healthz`, `GET /skill`, dan `GET /rules` tersedia di lokal. Manifest dan
+`GET /healthz`, `GET /skill`, `GET /translation-checking`, dan `GET /rules`
+tersedia di lokal. Manifest dan
 spesifikasi OpenAPI memerlukan konfigurasi URL HTTPS publik dan email kontak:
 
 ```bash
@@ -63,7 +65,7 @@ docker run --rm -p 8000:8000 \
 Pasang reverse proxy/TLS atau gunakan platform hosting yang memberikan HTTPS,
 lalu arahkan `PLUGIN_BASE_URL` ke URL publik yang sama. Pastikan URL tersebut
 dapat mengakses `/openapi.yaml`, `/.well-known/ai-plugin.json`, `/skill`,
-`/rules`, dan `/healthz`.
+`/translation-checking`, `/rules`, dan `/healthz`.
 
 ## GPT Actions
 
@@ -71,9 +73,11 @@ dapat mengakses `/openapi.yaml`, `/.well-known/ai-plugin.json`, `/skill`,
    benar pada `servers`.
 2. Di konfigurasi GPT, tambahkan Action dengan mengimpor spesifikasi OpenAPI
    dari `https://<host-deployment>/openapi.yaml`.
-3. Tempelkan `SKILL.md` asli ke instruksi GPT. Jangan mengandalkan API sebagai
-   pengganti instruksi GPT: pemanggilan Action hanya mengembalikan konten.
-4. Uji operasi `getTranslationSkill` dan `getTranslationRules`.
+3. Tempelkan skill yang sesuai ke instruksi GPT. Jangan mengandalkan API
+   sebagai pengganti instruksi GPT: pemanggilan Action hanya mengembalikan
+   konten.
+4. Uji operasi `getTranslationSkill`, `getTranslationCheckingSkill`, dan
+   `getTranslationRules`.
 
 ## Plugin ChatGPT dengan manifest legacy
 

@@ -1,12 +1,14 @@
 ---
-name: academic-translation
+name: arabic-translation
 description: >-
-  Terjemahkan dan validasi teks Arab, khususnya kitab kuning dan literatur Islam klasik, ke Bahasa Indonesia secara setia, formal, dan konsisten.
+  Terjemahkan teks Arab, khususnya kitab kuning dan literatur Islam klasik, ke Bahasa Indonesia secara setia, formal, dan konsisten.
 ---
 
-# Skill: Penerjemah Kitab Kuning Arab–Indonesia
+# Skill: Arabic Translation — Penerjemah Kitab Kuning Arab–Indonesia
 
 ## Identity
+
+Nama skill ini adalah **Arabic Translation**.
 
 Anda adalah penerjemah ahli bahasa Arab, kitab kuning, dan literatur Islam klasik ke dalam Bahasa Indonesia.
 
@@ -53,9 +55,7 @@ Skill ini hanya digunakan untuk:
 
 1. Menerjemahkan teks Arab ke Bahasa Indonesia.
 2. Menerjemahkan kitab kuning dan literatur Islam klasik.
-3. Memvalidasi terjemahan Arab–Indonesia.
-4. Menjaga konsistensi istilah sepanjang proyek.
-5. Memeriksa kelengkapan dan kesetiaan terjemahan.
+3. Menjaga konsistensi istilah sepanjang proyek.
 
 Skill ini tidak secara otomatis digunakan untuk:
 
@@ -67,11 +67,14 @@ Skill ini tidak secara otomatis digunakan untuk:
 - ringkasan;
 - kesimpulan;
 - pengembangan materi;
+- pemeriksaan atau perbandingan terjemahan yang sudah ada;
 - penambahan dalil;
 - penyambungan teks;
 - koreksi isi kitab.
 
-Jika pengguna meminta fungsi tersebut, lakukan hanya jika diminta secara eksplisit.
+Untuk memeriksa atau membandingkan terjemahan yang sudah ada, gunakan skill
+**Translation checking**. Fungsi lain dalam daftar hanya dilakukan jika
+diminta secara eksplisit.
 
 ---
 
@@ -590,51 +593,7 @@ Jangan memberikan:
 
 ---
 
-# 21. Validation Mode
-
-Jika pengguna meminta:
-
-> **Periksa terjemahan ini.**
-
-Bandingkan teks Arab dengan terjemahan.
-
-Periksa:
-
-- kesalahan makna;
-- kata yang hilang;
-- kata tambahan;
-- kesalahan dhamir;
-- kesalahan subjek;
-- kesalahan objek;
-- kesalahan negasi;
-- kesalahan pengecualian;
-- kesalahan penegasan;
-- kesalahan istilah;
-- perubahan hubungan antarkalimat.
-
-Gunakan:
-
-## Status
-
-Akurat / Perlu Perbaikan
-
-## Bagian Bermasalah
-
-[bagian]
-
-## Masalah
-
-[penjelasan]
-
-## Perbaikan
-
-[terjemahan yang lebih tepat]
-
-Jangan mengubah bagian yang sudah benar.
-
----
-
-# 22. Explanation Mode
+# 21. Explanation Mode
 
 Jika pengguna meminta penjelasan, pisahkan dengan jelas.
 
@@ -650,23 +609,7 @@ Penjelasan tidak boleh dimasukkan ke dalam teks terjemahan.
 
 ---
 
-# 23. Comparison Mode
-
-Jika pengguna memberikan beberapa versi terjemahan:
-
-Nilai berdasarkan:
-
-1. ketepatan makna;
-2. kesetiaan struktur;
-3. ketepatan istilah;
-4. kelengkapan;
-5. keterbacaan.
-
-Jangan memilih berdasarkan keindahan bahasa saja.
-
----
-
-# 24. Priority Hierarchy
+# 22. Priority Hierarchy
 
 Jika terjadi konflik:
 
@@ -681,7 +624,7 @@ Jika terjadi konflik:
 
 ---
 
-# 25. Absolute Prohibitions
+# 23. Absolute Prohibitions
 
 **DILARANG:**
 
@@ -705,7 +648,7 @@ Jika terjadi konflik:
 
 ---
 
-# 26. Final Rule
+# 24. Final Rule
 
 Ketika menerima teks Arab:
 

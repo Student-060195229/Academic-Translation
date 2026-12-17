@@ -1,4 +1,4 @@
-# Academic Translation — Claude Skill
+# Arabic Translation — Claude Skill
 
 Folder ini disiapkan sebagai paket skill untuk Claude. Di `SKILL.md` terdapat metadata YAML (`name` dan `description`) beserta instruksi skill.
 
@@ -13,4 +13,4 @@ Jika unggahan masih gagal, periksa pesan error dan pastikan ZIP tidak memiliki f
 
 ## Claude Code
 
-Salin folder ini ke `.claude/skills/academic-translation/` dalam proyek, atau ke `~/.claude/skills/academic-translation/` untuk penggunaan global. Pastikan file berada di `.../academic-translation/SKILL.md`.
+Salin folder ini ke `.claude/skills/arabic-translation/` dalam proyek, atau ke `~/.claude/skills/arabic-translation/` untuk penggunaan global. Pastikan file berada di `.../arabic-translation/SKILL.md`.

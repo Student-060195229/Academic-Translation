@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -30,6 +31,33 @@ class ProjectQualityTests(unittest.TestCase):
             "final_standard:",
         ):
             self.assertIn(required, rules)
+
+    def test_project_registers_both_skills(self):
+        plugin = json.loads(
+            (ROOT / ".claude-plugin" / "plugin.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        marketplace = json.loads(
+            (ROOT / ".claude-plugin" / "marketplace.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        expected_skills = ["./claude-skill", "./translation-checking"]
+
+        self.assertEqual(plugin["name"], "academic-translation")
+        self.assertEqual(plugin["skills"], expected_skills)
+        self.assertEqual(marketplace["plugins"][0]["skills"], expected_skills)
+        self.assertIn(
+            "name: arabic-translation",
+            (ROOT / "claude-skill" / "SKILL.md").read_text(encoding="utf-8"),
+        )
+        self.assertIn(
+            "name: translation-checking",
+            (ROOT / "translation-checking" / "SKILL.md").read_text(
+                encoding="utf-8"
+            ),
+        )
 
 
 if __name__ == "__main__":

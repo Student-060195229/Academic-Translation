@@ -2,8 +2,8 @@
   "schema_version": "v1",
   "name_for_model": "academic_translation",
   "name_for_human": "Academic Translation",
-  "description_for_model": "Retrieve the original Arabic-to-Indonesian translation skill and its structured rules. Apply those instructions to the user's provided text; this API only returns source material and does not perform translations.",
-  "description_for_human": "Menyediakan instruksi dan aturan asli skill penerjemahan Arab–Indonesia Academic Translation.",
+  "description_for_model": "Retrieve the Arabic Translation and Translation checking skill instructions and structured rules. Apply the relevant skill to the user's request; this API only returns source material and does not translate or check content.",
+  "description_for_human": "Menyediakan instruksi skill Arabic Translation dan Translation checking untuk teks Arab–Indonesia.",
   "auth": {
     "type": "none"
   },
