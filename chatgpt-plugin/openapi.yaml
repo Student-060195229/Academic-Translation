@@ -1,21 +1,37 @@
 openapi: 3.0.1
 info:
-  title: Academic Translation Skill API
+  title: Academic Translation API
   version: 1.0.0
   description: >-
-    Read-only endpoints that return the original Academic Translation skill
-    and its structured rules. The API does not perform translations.
+    Read-only endpoints that return the Arabic Translation and Translation
+    checking skill instructions and their structured rules. The API does not
+    translate or check content.
 servers:
   - url: https://YOUR_PUBLIC_DOMAIN
 paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      summary: Check API health
+      responses:
+        "200":
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
   /skill:
     get:
       operationId: getTranslationSkill
       summary: Get the original translation skill
       description: >-
-        Returns the exact contents of the repository's SKILL.md. Use these
-        instructions to guide Arabic-to-Indonesian translation. The GPT should
-        also include SKILL.md in its own instructions for consistent behavior.
+        Returns the exact contents of the repository's Arabic Translation
+        SKILL.md. Use these instructions to guide Arabic-to-Indonesian
+        translation.
       responses:
         "200":
           description: Original skill content
@@ -25,11 +41,41 @@ paths:
                 $ref: "#/components/schemas/SkillDocument"
         "500":
           description: The skill source file could not be read
+  /translation-checking:
+    get:
+      operationId: getTranslationCheckingSkill
+      summary: Get the translation checking skill
+      description: >-
+        Returns the exact contents of CHECK.md. Use these instructions to
+        check a translation against its Arabic source.
+      responses:
+        "200":
+          description: Translation checking skill content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SkillDocument"
+        "500":
+          description: The skill source file could not be read
+  /translation-checking/rules:
+    get:
+      operationId: getTranslationCheckingRules
+      summary: Get the translation checking rules
+      description: Returns the exact YAML contents of Rules-CHECK.yaml.
+      responses:
+        "200":
+          description: Translation checking rules
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RulesDocument"
+        "500":
+          description: The rules source file could not be read
   /rules:
     get:
       operationId: getTranslationRules
       summary: Get the structured translation rules
-      description: Returns the exact YAML contents of the repository's Rules.yaml.
+      description: Returns the exact YAML contents of the repository's Rules-SKILL.yaml.
       responses:
         "200":
           description: Structured rules
@@ -50,13 +96,13 @@ components:
       properties:
         name:
           type: string
-          example: Academic Translation
+          example: Arabic Translation
         language:
           type: string
           example: id
         content:
           type: string
-          description: Exact UTF-8 content of SKILL.md
+          description: Exact UTF-8 content of the requested skill file
     RulesDocument:
       type: object
       required:
@@ -65,7 +111,7 @@ components:
       properties:
         name:
           type: string
-          example: Rules.yaml
+          example: Rules-SKILL.yaml
         content:
           type: string
-          description: Exact UTF-8 content of Rules.yaml
+          description: Exact UTF-8 content of the Arabic Translation rules

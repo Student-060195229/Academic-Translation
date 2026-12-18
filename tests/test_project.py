@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -19,7 +20,7 @@ class ProjectQualityTests(unittest.TestCase):
         self.assertEqual(Program.SKILL, skill_text)
 
     def test_rules_yaml_exists_and_has_required_sections(self):
-        rules_file = ROOT / "Rules.yaml"
+        rules_file = ROOT / "Rules-SKILL.yaml"
         self.assertTrue(rules_file.is_file())
         rules = rules_file.read_text(encoding="utf-8")
         for required in (
@@ -30,6 +31,39 @@ class ProjectQualityTests(unittest.TestCase):
             "final_standard:",
         ):
             self.assertIn(required, rules)
+
+    def test_project_registers_both_skills(self):
+        plugin = json.loads(
+            (ROOT / ".claude-plugin" / "plugin.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        marketplace = json.loads(
+            (ROOT / ".claude-plugin" / "marketplace.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        expected_skills = ["./arabic-translation", "./translation-checking"]
+
+        self.assertEqual(plugin["name"], "academic-translation")
+        self.assertEqual(plugin["skills"], expected_skills)
+        self.assertEqual(plugin["version"], "2.2.0")
+        self.assertEqual(marketplace["plugins"][0]["skills"], expected_skills)
+        self.assertEqual(marketplace["plugins"][0]["version"], "2.2.0")
+        self.assertIn(
+            "name: arabic-translation",
+            (ROOT / "arabic-translation" / "SKILL.md").read_text(encoding="utf-8"),
+        )
+        self.assertIn(
+            "name: translation-checking",
+            (ROOT / "CHECK.md").read_text(encoding="utf-8"),
+        )
+        self.assertEqual(
+            (ROOT / "translation-checking" / "SKILL.md").read_text(
+                encoding="utf-8"
+            ),
+            (ROOT / "CHECK.md").read_text(encoding="utf-8"),
+        )
 
 
 if __name__ == "__main__":

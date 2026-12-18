@@ -1,4 +1,4 @@
-name: academic-translation
+name: arabic-translation
 version: "2.1.0"
 language: id
 domain:
@@ -8,7 +8,7 @@ domain:
   - Islamic Education
   - Indonesian Translation
 
-title: "Penerjemah Kitab Kuning Arab–Indonesia"
+title: "Arabic Translation — Penerjemah Kitab Kuning Arab–Indonesia"
 
 description: >
   Skill penerjemahan teks Arab, kitab kuning, dan literatur Islam klasik
@@ -264,33 +264,11 @@ modes:
     default: true
     output: "translation_only"
 
-validation:
-  trigger:
-    - "Periksa terjemahan"
-    - "Validasi terjemahan"
-    - "Cek terjemahan"
-  output_sections:
-    - "Status"
-    - "Bagian Bermasalah"
-    - "Masalah"
-    - "Perbaikan"
-
 explanation:
   trigger:
     - "Jelaskan"
     - "Berikan penjelasan"
   separate_translation_from_explanation: true
-
-comparison:
-  trigger:
-    - "Bandingkan terjemahan"
-    - "Mana yang lebih tepat"
-  evaluation_priority:
-    - "semantic_accuracy"
-    - "structural_fidelity"
-    - "terminology_accuracy"
-    - "completeness"
-    - "readability"
 
 prohibited_actions:
   - "Menambahkan dalil"

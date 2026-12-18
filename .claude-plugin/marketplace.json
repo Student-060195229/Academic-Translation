@@ -4,18 +4,19 @@
     "name": "Student-060195229",
     "url": "https://github.com/Student-060195229"
   },
-  "description": "Plugin penerjemahan Arab–Indonesia untuk kitab kuning dan literatur Islam klasik secara setia, formal, dan konsisten.",
+  "description": "Kumpulan skill Academic Translation untuk penerjemahan Arab ke bahasa target dan pemeriksaan mutu terjemahan.",
   "plugins": [
     {
       "name": "academic-translation",
       "source": "./",
-      "description": "skill penerjemahan Arab–Indonesia: validasi, terjemahan literal-kontekstual, penjelasan, dan perbandingan.",
-      "version": "2.1.0",
+      "description": "Berisi Arabic Translation untuk menerjemahkan teks Arab ke bahasa target dan Translation checking untuk mengaudit akurasi, kelengkapan, bahasa target, konsistensi, dan kelayakan audiens.",
+      "version": "2.2.0",
       "license": "Academic Use License (AUL)",
       "homepage": "https://github.com/Student-060195229/Academic-Translation",
       "repository": "https://github.com/Student-060195229/Academic-Translation",
       "skills": [
-        "./claude-skill"
+        "./arabic-translation",
+        "./translation-checking"
       ]
     }
   ]

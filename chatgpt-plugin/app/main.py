@@ -9,17 +9,20 @@ from fastapi.responses import JSONResponse, Response
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SKILL_PATH = PROJECT_ROOT / "SKILL.md"
-RULES_PATH = PROJECT_ROOT / "Rules.yaml"
+TRANSLATION_CHECKING_PATH = PROJECT_ROOT / "CHECK.md"
+RULES_PATH = PROJECT_ROOT / "Rules-SKILL.yaml"
+TRANSLATION_CHECKING_RULES_PATH = PROJECT_ROOT / "Rules-CHECK.yaml"
 OPENAPI_PATH = PROJECT_ROOT / "chatgpt-plugin" / "openapi.yaml"
 MANIFEST_TEMPLATE_PATH = (
     PROJECT_ROOT / "chatgpt-plugin" / "ai-plugin.json.template"
 )
 
 app = FastAPI(
-    title="Academic Translation Skill API",
+    title="Academic Translation API",
     description=(
-        "Read-only endpoints for the original Academic Translation skill. "
-        "The API provides instructions and rules; it does not translate."
+        "Read-only endpoints for the Arabic Translation and Translation "
+        "checking skills. The API provides instructions and rules; it does "
+        "not translate or check content."
     ),
     version="1.0.0",
     docs_url=None,
@@ -66,16 +69,36 @@ def health_check() -> dict[str, str]:
 @app.get("/skill", operation_id="getTranslationSkill")
 def get_skill() -> dict[str, str]:
     return {
-        "name": "Academic Translation",
+        "name": "Arabic Translation",
         "language": "id",
         "content": _read_source(SKILL_PATH),
+    }
+
+
+@app.get("/translation-checking", operation_id="getTranslationCheckingSkill")
+def get_translation_checking_skill() -> dict[str, str]:
+    return {
+        "name": "Translation checking",
+        "language": "id",
+        "content": _read_source(TRANSLATION_CHECKING_PATH),
+    }
+
+
+@app.get(
+    "/translation-checking/rules",
+    operation_id="getTranslationCheckingRules",
+)
+def get_translation_checking_rules() -> dict[str, str]:
+    return {
+        "name": "Rules-CHECK.yaml",
+        "content": _read_source(TRANSLATION_CHECKING_RULES_PATH),
     }
 
 
 @app.get("/rules", operation_id="getTranslationRules")
 def get_rules() -> dict[str, str]:
     return {
-        "name": "Rules.yaml",
+        "name": "Rules-SKILL.yaml",
         "content": _read_source(RULES_PATH),
     }
 

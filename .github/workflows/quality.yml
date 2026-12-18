@@ -14,7 +14,34 @@ jobs:
           python-version: "3.11"
       - name: Install test dependencies
         run: python -m pip install -r chatgpt-plugin/requirements-dev.txt
+      - name: Validate repository structure
+        run: python scripts/validate_structure.py
       - name: Check skill synchronization
         run: python scripts/sync_skill.py --check
       - name: Run tests
         run: python -m unittest discover -s tests -v
+      - name: Build distribution packages
+        run: |
+          python scripts/package_chatgpt_plugin.py
+          python scripts/package_skills.py
+      - name: Validate distribution archives
+        run: |
+          python scripts/validate_structure.py
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+
+          required = {
+              "arabic-translation.zip": "arabic-translation/SKILL.md",
+              "translation-checking.zip": "translation-checking/SKILL.md",
+          }
+          for archive_name, required_name in required.items():
+              path = Path("dist") / archive_name
+              with ZipFile(path) as archive:
+                  names = set(archive.namelist())
+                  if required_name not in names:
+                      raise SystemExit(
+                          f"{archive_name}: missing required entry {required_name}"
+                      )
+          print("Distribusi ZIP per-skill valid.")
+          PY
