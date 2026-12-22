@@ -122,8 +122,12 @@ required_files = (
     "translation-checking/README.md",
     ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
+    "chatgpt-plugin/app/config.py",
     "chatgpt-plugin/app/main.py",
+    "chatgpt-plugin/config/params.yaml",
     "chatgpt-plugin/openapi.yaml",
+    "chatgpt-plugin/requirements.lock",
+    "chatgpt-plugin/requirements-dev.lock",
 )
 for required_file in required_files:
     require_file(required_file)
@@ -138,6 +142,12 @@ if check_rules:
     for key in ("name", "primary_method", "priority_order", "workflow", "final_standard"):
         if key not in check_rules:
             error("Rules-CHECK.yaml", f"kunci wajib hilang: {key}")
+
+plugin_params = read_yaml("chatgpt-plugin/config/params.yaml")
+if plugin_params:
+    for key in ("service", "encoding", "paths", "documents", "openapi", "env"):
+        if key not in plugin_params:
+            error("chatgpt-plugin/config/params.yaml", f"kunci wajib hilang: {key}")
 
 arabic_core = split_frontmatter("arabic-translation/SKILL.md")
 checking_core = split_frontmatter("translation-checking/SKILL.md")
@@ -202,8 +212,12 @@ validate_archive(
         "CHECK.md": "CHECK.md",
         "Rules-SKILL.yaml": "Rules-SKILL.yaml",
         "Rules-CHECK.yaml": "Rules-CHECK.yaml",
+        "chatgpt-plugin/app/config.py": "chatgpt-plugin/app/config.py",
         "chatgpt-plugin/app/main.py": "chatgpt-plugin/app/main.py",
+        "chatgpt-plugin/config/params.yaml": "chatgpt-plugin/config/params.yaml",
         "chatgpt-plugin/openapi.yaml": "chatgpt-plugin/openapi.yaml",
+        "chatgpt-plugin/requirements.lock": "chatgpt-plugin/requirements.lock",
+        "chatgpt-plugin/requirements-dev.lock": "chatgpt-plugin/requirements-dev.lock",
     },
 )
 validate_archive(

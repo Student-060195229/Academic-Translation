@@ -1,0 +1,44 @@
+# Runtime configuration for the Academic Translation ChatGPT plugin API.
+# Do not store secrets, API keys, or deployment-specific credentials in this file.
+
+service:
+  title: "Academic Translation API"
+  description: >-
+    Read-only endpoints for the Arabic Translation and Translation checking
+    skills. The API provides instructions and rules; it does not translate or
+    check content.
+  version: "1.0.0"
+  docs_url: null
+  redoc_url: null
+  openapi_url: null
+  health_status: "ok"
+
+encoding: "utf-8"
+
+paths:
+  skill: "SKILL.md"
+  translation_checking: "CHECK.md"
+  rules: "Rules-SKILL.yaml"
+  translation_checking_rules: "Rules-CHECK.yaml"
+  openapi: "chatgpt-plugin/openapi.yaml"
+  manifest_template: "chatgpt-plugin/ai-plugin.json.template"
+
+documents:
+  skill:
+    name: "Arabic Translation"
+    language: "id"
+  translation_checking:
+    name: "Translation checking"
+    language: "id"
+  rules:
+    name: "Rules-SKILL.yaml"
+  translation_checking_rules:
+    name: "Rules-CHECK.yaml"
+
+openapi:
+  placeholder_url: "https://YOUR_PUBLIC_DOMAIN"
+  placeholder_token: "YOUR_PUBLIC_DOMAIN"
+
+env:
+  base_url: "PLUGIN_BASE_URL"
+  contact_email: "PLUGIN_CONTACT_EMAIL"

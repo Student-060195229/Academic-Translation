@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "chatgpt-plugin" / "app"))
 
+from config import load_params
 from main import app
 from package_chatgpt_plugin import create_archive
 
@@ -102,7 +103,11 @@ class ChatGPTPluginTests(unittest.TestCase):
                 self.assertIn("Rules-CHECK.yaml", names)
                 self.assertIn("chatgpt-plugin/ai-plugin.json.template", names)
                 self.assertIn("chatgpt-plugin/openapi.yaml", names)
+                self.assertIn("chatgpt-plugin/app/config.py", names)
                 self.assertIn("chatgpt-plugin/app/main.py", names)
+                self.assertIn("chatgpt-plugin/config/params.yaml", names)
+                self.assertIn("chatgpt-plugin/requirements.lock", names)
+                self.assertIn("chatgpt-plugin/requirements-dev.lock", names)
                 self.assertFalse(any(name.startswith(".git/") for name in names))
                 self.assertEqual(
                     archive.read("SKILL.md"),
@@ -112,6 +117,24 @@ class ChatGPTPluginTests(unittest.TestCase):
                     archive.read("CHECK.md"),
                     (ROOT / "CHECK.md").read_bytes(),
                 )
+
+    def test_runtime_params_yaml_is_valid_and_matches_app(self):
+        params = load_params()
+        for section in ("service", "encoding", "paths", "documents", "openapi", "env"):
+            self.assertIn(section, params)
+        self.assertEqual(app.title, params["service"]["title"])
+        self.assertEqual(app.version, params["service"]["version"])
+        self.assertEqual(
+            self.client.get("/healthz").json(),
+            {"status": params["service"]["health_status"]},
+        )
+
+    def test_load_params_rejects_invalid_yaml_mapping(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            bad_file = Path(temporary_directory) / "params.yaml"
+            bad_file.write_text("- not-a-mapping\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_params(bad_file)
 
 
 if __name__ == "__main__":

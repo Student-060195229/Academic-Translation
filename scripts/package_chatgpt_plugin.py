@@ -27,10 +27,14 @@ def create_archive(root: Path, output: Path) -> Path:
         "Rules-CHECK.yaml",
         "chatgpt-plugin/ai-plugin.json.template",
         "chatgpt-plugin/openapi.yaml",
+        "chatgpt-plugin/app/config.py",
         "chatgpt-plugin/app/main.py",
+        "chatgpt-plugin/config/params.yaml",
         "chatgpt-plugin/README.md",
         "chatgpt-plugin/requirements.txt",
+        "chatgpt-plugin/requirements.lock",
         "chatgpt-plugin/requirements-dev.txt",
+        "chatgpt-plugin/requirements-dev.lock",
         "chatgpt-plugin/Dockerfile",
     ]
 

@@ -6,34 +6,39 @@ from urllib.parse import urlparse
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse, Response
 
+from config import PROJECT_ROOT, load_params
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-SKILL_PATH = PROJECT_ROOT / "SKILL.md"
-TRANSLATION_CHECKING_PATH = PROJECT_ROOT / "CHECK.md"
-RULES_PATH = PROJECT_ROOT / "Rules-SKILL.yaml"
-TRANSLATION_CHECKING_RULES_PATH = PROJECT_ROOT / "Rules-CHECK.yaml"
-OPENAPI_PATH = PROJECT_ROOT / "chatgpt-plugin" / "openapi.yaml"
-MANIFEST_TEMPLATE_PATH = (
-    PROJECT_ROOT / "chatgpt-plugin" / "ai-plugin.json.template"
+
+PARAMS = load_params()
+SERVICE_CONFIG = PARAMS["service"]
+PATHS_CONFIG = PARAMS["paths"]
+DOCUMENTS_CONFIG = PARAMS["documents"]
+OPENAPI_CONFIG = PARAMS["openapi"]
+ENV_CONFIG = PARAMS["env"]
+ENCODING = PARAMS["encoding"]
+
+SKILL_PATH = PROJECT_ROOT / PATHS_CONFIG["skill"]
+TRANSLATION_CHECKING_PATH = PROJECT_ROOT / PATHS_CONFIG["translation_checking"]
+RULES_PATH = PROJECT_ROOT / PATHS_CONFIG["rules"]
+TRANSLATION_CHECKING_RULES_PATH = (
+    PROJECT_ROOT / PATHS_CONFIG["translation_checking_rules"]
 )
+OPENAPI_PATH = PROJECT_ROOT / PATHS_CONFIG["openapi"]
+MANIFEST_TEMPLATE_PATH = PROJECT_ROOT / PATHS_CONFIG["manifest_template"]
 
 app = FastAPI(
-    title="Academic Translation API",
-    description=(
-        "Read-only endpoints for the Arabic Translation and Translation "
-        "checking skills. The API provides instructions and rules; it does "
-        "not translate or check content."
-    ),
-    version="1.0.0",
-    docs_url=None,
-    redoc_url=None,
-    openapi_url=None,
+    title=SERVICE_CONFIG["title"],
+    description=SERVICE_CONFIG["description"],
+    version=SERVICE_CONFIG["version"],
+    docs_url=SERVICE_CONFIG["docs_url"],
+    redoc_url=SERVICE_CONFIG["redoc_url"],
+    openapi_url=SERVICE_CONFIG["openapi_url"],
 )
 
 
 def _read_source(path: Path) -> str:
     try:
-        return path.read_text(encoding="utf-8")
+        return path.read_text(encoding=ENCODING)
     except OSError as exc:
         raise HTTPException(
             status_code=500,
@@ -42,7 +47,8 @@ def _read_source(path: Path) -> str:
 
 
 def _public_base_url() -> str:
-    configured_url = os.getenv("PLUGIN_BASE_URL", "").strip()
+    base_url_env = ENV_CONFIG["base_url"]
+    configured_url = os.getenv(base_url_env, "").strip()
     parsed_url = urlparse(configured_url)
     if (
         parsed_url.scheme != "https"
@@ -54,7 +60,7 @@ def _public_base_url() -> str:
         raise HTTPException(
             status_code=503,
             detail=(
-                "PLUGIN_BASE_URL must be the public HTTPS origin of this API "
+                f"{base_url_env} must be the public HTTPS origin of this API "
                 "(for example, https://translation.example.org)."
             ),
         )
@@ -63,23 +69,25 @@ def _public_base_url() -> str:
 
 @app.get("/healthz", operation_id="healthCheck")
 def health_check() -> dict[str, str]:
-    return {"status": "ok"}
+    return {"status": SERVICE_CONFIG["health_status"]}
 
 
 @app.get("/skill", operation_id="getTranslationSkill")
 def get_skill() -> dict[str, str]:
+    doc = DOCUMENTS_CONFIG["skill"]
     return {
-        "name": "Arabic Translation",
-        "language": "id",
+        "name": doc["name"],
+        "language": doc["language"],
         "content": _read_source(SKILL_PATH),
     }
 
 
 @app.get("/translation-checking", operation_id="getTranslationCheckingSkill")
 def get_translation_checking_skill() -> dict[str, str]:
+    doc = DOCUMENTS_CONFIG["translation_checking"]
     return {
-        "name": "Translation checking",
-        "language": "id",
+        "name": doc["name"],
+        "language": doc["language"],
         "content": _read_source(TRANSLATION_CHECKING_PATH),
     }
 
@@ -89,16 +97,18 @@ def get_translation_checking_skill() -> dict[str, str]:
     operation_id="getTranslationCheckingRules",
 )
 def get_translation_checking_rules() -> dict[str, str]:
+    doc = DOCUMENTS_CONFIG["translation_checking_rules"]
     return {
-        "name": "Rules-CHECK.yaml",
+        "name": doc["name"],
         "content": _read_source(TRANSLATION_CHECKING_RULES_PATH),
     }
 
 
 @app.get("/rules", operation_id="getTranslationRules")
 def get_rules() -> dict[str, str]:
+    doc = DOCUMENTS_CONFIG["rules"]
     return {
-        "name": "Rules-SKILL.yaml",
+        "name": doc["name"],
         "content": _read_source(RULES_PATH),
     }
 
@@ -106,10 +116,10 @@ def get_rules() -> dict[str, str]:
 @app.get("/openapi.yaml", include_in_schema=False)
 def get_openapi_yaml() -> Response:
     base_url = _public_base_url()
-    content = _read_source(OPENAPI_PATH).replace(
-        "https://YOUR_PUBLIC_DOMAIN", base_url
-    )
-    if "YOUR_PUBLIC_DOMAIN" in content:
+    placeholder_url = OPENAPI_CONFIG["placeholder_url"]
+    placeholder_token = OPENAPI_CONFIG["placeholder_token"]
+    content = _read_source(OPENAPI_PATH).replace(placeholder_url, base_url)
+    if placeholder_token in content:
         raise HTTPException(
             status_code=500,
             detail="OpenAPI schema contains an unresolved public URL placeholder.",
@@ -120,11 +130,14 @@ def get_openapi_yaml() -> Response:
 @app.get("/.well-known/ai-plugin.json", include_in_schema=False)
 def get_plugin_manifest() -> JSONResponse:
     base_url = _public_base_url()
-    contact_email = os.getenv("PLUGIN_CONTACT_EMAIL", "").strip()
+    contact_email_env = ENV_CONFIG["contact_email"]
+    contact_email = os.getenv(contact_email_env, "").strip()
     if not contact_email:
         raise HTTPException(
             status_code=503,
-            detail="PLUGIN_CONTACT_EMAIL must be configured for the plugin manifest.",
+            detail=(
+                f"{contact_email_env} must be configured for the plugin manifest."
+            ),
         )
 
     try:
@@ -137,3 +150,4 @@ def get_plugin_manifest() -> JSONResponse:
     manifest["api"]["url"] = f"{base_url}/openapi.yaml"
     manifest["contact_email"] = contact_email
     return JSONResponse(manifest)
+
